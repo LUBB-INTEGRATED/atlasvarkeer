@@ -5,6 +5,11 @@ import {
   CmsServiceItem,
   CmsVacancyItem,
 } from './types';
+import {
+  DEFAULT_CLEANING_GROUP_EN,
+  DEFAULT_CLEANING_SERVICES_EN,
+  DEFAULT_HOME_CLEANING_SECTION_EN,
+} from './cleaningDefaults';
 
 export const DEFAULT_SETTINGS_EN: SiteSettings = {
   companyName: 'Atlas Holland B.V.',
@@ -1061,6 +1066,7 @@ export const DEFAULT_SERVICES_EN: CmsServiceItem[] = [
         'Immediate 24/7 emergency deployment of certified traffic controllers and road closures for utility failures, VRI outages and infrastructure incidents across the Netherlands.',
     },
   },
+  ...DEFAULT_CLEANING_SERVICES_EN,
 ];
 
 export const DEFAULT_VACANCIES_EN: CmsVacancyItem[] = [
@@ -1299,8 +1305,9 @@ export const DEFAULT_PAGES_EN: PagesContent = {
       titleLine2: 'every traffic challenge',
       subtitle:
         'Whether you need immediate certified traffic controllers on site or a permit-ready CROW traffic plan: Atlas Holland takes care of the entire process.',
-      allServicesLabel: 'View all 11 services',
+      allServicesLabel: 'View all services',
     },
+    cleaningSection: DEFAULT_HOME_CLEANING_SECTION_EN,
     ctaBand: {
       visible: true,
       badge: 'FAST DEPLOYMENT & TAILORED ADVICE',
@@ -1601,6 +1608,7 @@ export const DEFAULT_PAGES_EN: PagesContent = {
         description:
           'Complete mobility operations for festivals, events, parking venues, convoys and 24/7 emergency response.',
       },
+      DEFAULT_CLEANING_GROUP_EN,
     ],
   },
   projectsOverview: {

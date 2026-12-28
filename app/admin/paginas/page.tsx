@@ -18,6 +18,10 @@ import {
 import { useCms } from '@/cms/CmsContext';
 import { useAdminT } from '@/cms/adminTranslations';
 import { PagesContent } from '@/cms/types';
+import {
+  DEFAULT_HOME_CLEANING_SECTION_NL,
+  DEFAULT_HOME_CLEANING_SECTION_EN,
+} from '@/cms/cleaningDefaults';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { ImageField } from '@/components/admin/ImageField';
 
@@ -791,6 +795,170 @@ function AdminPaginasInner() {
               </div>
             </div>
           </SectionCard>
+
+          {/* 3B. Atlas Holland Cleaning Showcase Section */}
+          {(() => {
+            const fallbackCleaning =
+              editLocale === 'en'
+                ? DEFAULT_HOME_CLEANING_SECTION_EN
+                : DEFAULT_HOME_CLEANING_SECTION_NL;
+            const cleaningSec = draft.home.cleaningSection || fallbackCleaning;
+            const updateCleaning = (
+              patch: Partial<typeof cleaningSec>
+            ) =>
+              markDirty((p) => ({
+                ...p,
+                home: {
+                  ...p.home,
+                  cleaningSection: {
+                    ...(p.home.cleaningSection || fallbackCleaning),
+                    ...patch,
+                  },
+                },
+              }));
+
+            return (
+              <SectionCard
+                title={tx(
+                  '3B. Atlas Holland Cleaning Sectie',
+                  '3B. Atlas Holland Cleaning Section'
+                )}
+                subtitle={tx(
+                  'Uitgelichte schoonmaakdivisie op de homepagina met alle 6 schoonmaakdiensten',
+                  'Featured cleaning division showcase on the homepage with all 6 cleaning services'
+                )}
+                visible={cleaningSec.visible}
+                onToggleVisible={(v) => updateCleaning({ visible: v })}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-atlas-black mb-1">
+                      {tx('Eyebrow', 'Eyebrow')}
+                    </label>
+                    <input
+                      type="text"
+                      value={cleaningSec.eyebrow}
+                      onChange={(e) => updateCleaning({ eyebrow: e.target.value })}
+                      className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-atlas-black mb-1">
+                      {tx('Titel regel 1', 'Title Line 1')}
+                    </label>
+                    <input
+                      type="text"
+                      value={cleaningSec.titleLine1}
+                      onChange={(e) => updateCleaning({ titleLine1: e.target.value })}
+                      className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-atlas-black mb-1">
+                      {tx('Titel regel 2 (Oranje)', 'Title Line 2 (Orange)')}
+                    </label>
+                    <input
+                      type="text"
+                      value={cleaningSec.titleLine2}
+                      onChange={(e) => updateCleaning({ titleLine2: e.target.value })}
+                      className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm font-bold text-atlas-orange"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-atlas-black mb-1">
+                    {tx('Introductietekst', 'Subtitle')}
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={cleaningSec.subtitle}
+                    onChange={(e) => updateCleaning({ subtitle: e.target.value })}
+                    className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-atlas-black mb-1">
+                      {tx('Primaire knop tekst', 'Primary CTA Label')}
+                    </label>
+                    <input
+                      type="text"
+                      value={cleaningSec.primaryCtaLabel}
+                      onChange={(e) =>
+                        updateCleaning({ primaryCtaLabel: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-atlas-black mb-1">
+                      {tx('Secundaire knop tekst', 'Secondary CTA Label')}
+                    </label>
+                    <input
+                      type="text"
+                      value={cleaningSec.secondaryCtaLabel}
+                      onChange={(e) =>
+                        updateCleaning({ secondaryCtaLabel: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-atlas-black">
+                      {tx('Kernpunten (max. 3 kort)', 'Key Highlights (up to 3 short)')}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateCleaning({
+                          highlights: [
+                            ...(cleaningSec.highlights || []),
+                            tx('Nieuw kernpunt', 'New highlight'),
+                          ],
+                        })
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-bold text-atlas-orange hover:underline cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>{t.common.add}</span>
+                    </button>
+                  </div>
+                  {(cleaningSec.highlights || []).map((hl, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={hl}
+                        onChange={(e) => {
+                          const next = [...(cleaningSec.highlights || [])];
+                          next[idx] = e.target.value;
+                          updateCleaning({ highlights: next });
+                        }}
+                        className="flex-1 rounded-xl border border-neutral-300 px-3 py-1.5 text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateCleaning({
+                            highlights: (cleaningSec.highlights || []).filter(
+                              (_, i) => i !== idx
+                            ),
+                          })
+                        }
+                        className="p-1.5 text-red-600 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </SectionCard>
+            );
+          })()}
 
           {/* 4. Process 3 Steps */}
           <SectionCard
@@ -2602,6 +2770,63 @@ function AdminPaginasInner() {
               }))
             }
           />
+
+          <div className="pt-4 border-t border-neutral-100 space-y-3">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-atlas-orange">
+              {tx(
+                'Dienstencategorieën (incl. Atlas Holland Cleaning)',
+                'Service Categories (incl. Atlas Holland Cleaning)'
+              )}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {draft.servicesOverview.groups.map((grp, idx) => (
+                <div
+                  key={grp.key}
+                  className="bg-atlas-grey/50 rounded-xl p-4 border border-neutral-200 space-y-2.5"
+                >
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                    {tx('Categorie', 'Category')} 0{idx + 1} · #{grp.key}
+                  </p>
+                  <input
+                    type="text"
+                    value={grp.title}
+                    onChange={(e) =>
+                      markDirty((p) => {
+                        const next = [...p.servicesOverview.groups];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        return {
+                          ...p,
+                          servicesOverview: {
+                            ...p.servicesOverview,
+                            groups: next,
+                          },
+                        };
+                      })
+                    }
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm font-bold"
+                  />
+                  <textarea
+                    rows={2}
+                    value={grp.description}
+                    onChange={(e) =>
+                      markDirty((p) => {
+                        const next = [...p.servicesOverview.groups];
+                        next[idx] = { ...next[idx], description: e.target.value };
+                        return {
+                          ...p,
+                          servicesOverview: {
+                            ...p.servicesOverview,
+                            groups: next,
+                          },
+                        };
+                      })
+                    }
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </SectionCard>
       )}
 

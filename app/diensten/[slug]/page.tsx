@@ -89,7 +89,13 @@ export default function ServiceDetailPage({
       )}
 
       <PageHero
-        eyebrow={locale === 'en' ? 'OUR SERVICES' : 'ONZE DIENSTEN'}
+        eyebrow={
+          service.group === 'schoonmaak'
+            ? 'ATLAS HOLLAND CLEANING'
+            : locale === 'en'
+            ? 'OUR SERVICES'
+            : 'ONZE DIENSTEN'
+        }
         titleLine1={service.title}
         subtitle={service.heroPromise}
         imageUrl={heroImgUrl}

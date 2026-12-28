@@ -44,6 +44,11 @@ grant insert on public.form_submissions to anon, authenticated, service_role;
 grant select on public.admin_users to authenticated, service_role;
 grant all on public.site_content, public.projects, public.services, public.vacancies, public.media_assets, public.form_submissions to authenticated, service_role;`;
 
+const CLEANING_CATEGORY_SQL = `alter table public.services drop constraint if exists services_group_key_check;
+alter table public.services
+  add constraint services_group_key_check
+  check (group_key in ('operationeel', 'planning-advies', 'totaaloplossingen', 'schoonmaak'));`;
+
 export default function AdminInstellingenPage() {
   const {
     settings,
@@ -913,6 +918,27 @@ ${entries}
                     {syncingSupabase
                       ? s.syncingToSupabase
                       : s.syncToSupabaseBtn}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(CLEANING_CATEGORY_SQL);
+                    showToast(
+                      tx(
+                        'SQL-migratie voor schoonmaakcategorie gekopieerd ✓',
+                        'Cleaning category SQL migration copied ✓'
+                      )
+                    );
+                  }}
+                  className="inline-flex items-center gap-1.5 bg-atlas-grey hover:bg-neutral-200 text-atlas-black border border-neutral-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5 text-atlas-orange" />
+                  <span>
+                    {tx(
+                      'Kopieer SQL: Cleaning categorie activeren',
+                      'Copy SQL: Enable Cleaning category'
+                    )}
                   </span>
                 </button>
               </div>

@@ -61,6 +61,9 @@ import {
   Quote,
   MapPin,
   Calendar,
+  Sparkles,
+  Sun,
+  Droplets,
 } from 'lucide-react';
 import { useCms, formatPhoneHref } from '@/cms/CmsContext';
 import { CmsServiceItem, ProjectItem } from '@/cms/types';
@@ -117,6 +120,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; strokeW
   Wallet,
   GraduationCap,
   Shirt,
+  Sparkles,
+  Sun,
+  Droplets,
 };
 
 export function DynamicIcon({

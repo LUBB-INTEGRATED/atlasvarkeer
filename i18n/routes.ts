@@ -43,6 +43,12 @@ export const SERVICE_SLUG_MAP_NL_TO_EN: Record<string, string> = {
   parkeerbegeleiding: 'parking-management',
   motorbegeleiding: 'motorcycle-escort',
   calamiteiten: 'emergency-response',
+  'bouw-opleverschoonmaak': 'construction-handover-cleaning',
+  'kantoorschoonmaak-interieur': 'office-interior-cleaning',
+  'glasbewassing-gevelreiniging': 'window-facade-cleaning',
+  'zonnepanelen-reiniging': 'solar-panel-cleaning',
+  'evenementen-terreinschoonmaak': 'event-site-cleanup',
+  'bouwkeet-schoonmaak': 'site-cabin-cleaning',
 };
 
 export const SERVICE_SLUG_MAP_EN_TO_NL: Record<string, string> = Object.fromEntries(
@@ -87,14 +93,16 @@ export function localizeHref(
     return href;
   }
 
-  const [rawPath, rawQuery] = href.split('?');
+  const [beforeHash, hashPart] = href.split('#');
+  const [rawPath, rawQuery] = beforeHash.split('?');
   const path = rawPath || '/';
 
   // Convert to target locale via getAlternatePath
   const converted = getAlternatePath(path, locale, entities);
-  if (!rawQuery) return converted.path;
+  const hashSuffix = hashPart ? `#${hashPart}` : '';
+  if (!rawQuery) return `${converted.path}${hashSuffix}`;
 
-  // Localize query param dienst <-> service
+  // Localize query param dienst <-> service and categorie <-> category
   const params = new URLSearchParams(rawQuery);
   if (locale === 'en' && params.has('dienst')) {
     const nlSlug = params.get('dienst') || '';
@@ -110,8 +118,18 @@ export function localizeHref(
     params.set('dienst', nlSlug);
   }
 
+  if (locale === 'en' && params.has('categorie')) {
+    const cat = params.get('categorie') || '';
+    params.delete('categorie');
+    params.set('category', cat === 'schoonmaak' ? 'cleaning' : cat);
+  } else if (locale === 'nl' && params.has('category')) {
+    const cat = params.get('category') || '';
+    params.delete('category');
+    params.set('categorie', cat === 'cleaning' ? 'schoonmaak' : cat);
+  }
+
   const qs = params.toString();
-  return qs ? `${converted.path}?${qs}` : converted.path;
+  return qs ? `${converted.path}?${qs}${hashSuffix}` : `${converted.path}${hashSuffix}`;
 }
 
 export interface AlternatePathResult {

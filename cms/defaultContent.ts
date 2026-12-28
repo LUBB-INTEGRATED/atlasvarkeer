@@ -16,6 +16,12 @@ import {
   DEFAULT_SERVICES_EN,
   DEFAULT_VACANCIES_EN,
 } from './defaultContentEn';
+import {
+  DEFAULT_CLEANING_GROUP_NL,
+  DEFAULT_CLEANING_MEDIA_ASSETS,
+  DEFAULT_CLEANING_SERVICES_NL,
+  DEFAULT_HOME_CLEANING_SECTION_NL,
+} from './cleaningDefaults';
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   companyName: 'Atlas Holland B.V.',
@@ -330,37 +336,40 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const DEFAULT_SERVICES: CmsServiceItem[] = NL_CONTENT.services.map((s, idx) => ({
-  id: `srv-${idx + 1}`,
-  slug: s.slug,
-  group: s.group,
-  title: s.title,
-  shortTitle: s.shortTitle,
-  oneLiner: s.oneLiner,
-  heroPromise: s.heroPromise,
-  imageUrl: s.imageUrl,
-  imageAlt: s.imageAlt,
-  cardImage: {
-    url: s.imageUrl,
-    alt: s.imageAlt,
-  },
-  heroImage: {
-    url: s.imageUrl,
-    alt: s.imageAlt,
-  },
-  whatWeDoParagraphs: s.whatWeDoParagraphs,
-  whatWeDoBullets: s.whatWeDoBullets,
-  applications: s.applications,
-  faqs: s.faqs,
-  relatedSlugs: s.relatedSlugs,
-  featuredOnHome: s.featuredOnHome,
-  status: 'published',
-  displayOrder: idx + 1,
-  seo: {
-    title: `${s.title} | Diensten | Atlas Holland B.V.`,
-    description: s.heroPromise,
-  },
-}));
+export const DEFAULT_SERVICES: CmsServiceItem[] = [
+  ...NL_CONTENT.services.map((s, idx) => ({
+    id: `srv-${idx + 1}`,
+    slug: s.slug,
+    group: s.group,
+    title: s.title,
+    shortTitle: s.shortTitle,
+    oneLiner: s.oneLiner,
+    heroPromise: s.heroPromise,
+    imageUrl: s.imageUrl,
+    imageAlt: s.imageAlt,
+    cardImage: {
+      url: s.imageUrl,
+      alt: s.imageAlt,
+    },
+    heroImage: {
+      url: s.imageUrl,
+      alt: s.imageAlt,
+    },
+    whatWeDoParagraphs: s.whatWeDoParagraphs,
+    whatWeDoBullets: s.whatWeDoBullets,
+    applications: s.applications,
+    faqs: s.faqs,
+    relatedSlugs: s.relatedSlugs,
+    featuredOnHome: s.featuredOnHome,
+    status: 'published' as const,
+    displayOrder: idx + 1,
+    seo: {
+      title: `${s.title} | Diensten | Atlas Holland B.V.`,
+      description: s.heroPromise,
+    },
+  })),
+  ...DEFAULT_CLEANING_SERVICES_NL,
+];
 
 export const DEFAULT_VACANCIES: CmsVacancyItem[] = NL_CONTENT.werkenBijPage.vacancies.map(
   (v, idx) => ({
@@ -455,8 +464,9 @@ export const DEFAULT_PAGES: PagesContent = {
       titleLine1: NL_CONTENT.home.servicesSection.titleLine1,
       titleLine2: NL_CONTENT.home.servicesSection.titleLine2,
       subtitle: NL_CONTENT.home.servicesSection.subtitle,
-      allServicesLabel: NL_CONTENT.home.servicesSection.allServicesLabel,
+      allServicesLabel: 'Bekijk alle diensten',
     },
+    cleaningSection: DEFAULT_HOME_CLEANING_SECTION_NL,
     ctaBand: {
       visible: true,
       badge: NL_CONTENT.home.ctaBand.badge,
@@ -647,7 +657,10 @@ export const DEFAULT_PAGES: PagesContent = {
         alt: 'Overzicht van de verkeers- en infradiensten van Atlas Holland B.V.',
       },
     },
-    groups: NL_CONTENT.navigation.serviceGroups,
+    groups: [
+      ...NL_CONTENT.navigation.serviceGroups,
+      DEFAULT_CLEANING_GROUP_NL,
+    ],
   },
   projectsOverview: {
     seo: {
@@ -1073,6 +1086,7 @@ export const DEFAULT_MEDIA: MediaAsset[] = [
     height: 48,
     createdAt: '2026-11-01T10:00:00Z',
   },
+  ...DEFAULT_CLEANING_MEDIA_ASSETS,
 ];
 
 export const DEFAULT_SUBMISSIONS: FormSubmission[] = [

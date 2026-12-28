@@ -353,7 +353,7 @@ export function Header() {
               className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-neutral-200 shadow-xl"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div className="grid grid-cols-3 gap-8">
+                <div className="grid grid-cols-4 gap-6">
                   {pages.servicesOverview.groups.map((group) => {
                     const groupServices = getGroupServices(group.key);
                     const groupHeading =
@@ -363,22 +363,26 @@ export function Header() {
                     return (
                       <div key={group.key} className="space-y-4">
                         <div className="border-b border-neutral-200 pb-3">
-                          <p className="text-xs font-bold uppercase tracking-[0.15em] text-atlas-orange">
-                            {groupHeading}
-                          </p>
-                          <p className="text-xs text-neutral-600 mt-1">{group.description}</p>
+                          <Link
+                            href={`${getLocalizedPath('services', locale)}#${group.key}`}
+                            onClick={() => setMegaMenuOpen(false)}
+                            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] text-atlas-orange hover:text-atlas-orange-dark transition-colors"
+                          >
+                            <span>{groupHeading}</span>
+                          </Link>
+                          <p className="text-xs text-neutral-600 mt-1 line-clamp-2">{group.description}</p>
                         </div>
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5">
                           {groupServices.map((service) => (
                             <li key={service.slug}>
                               <Link
                                 href={getLocalizedPath('serviceDetail', locale, service.slug)}
                                 onClick={() => setMegaMenuOpen(false)}
-                                className="group flex items-center justify-between py-1.5 px-2.5 -mx-2.5 rounded-lg hover:bg-atlas-orange-soft/70 transition-colors"
+                                className="group flex items-center justify-between py-1.5 px-2 -mx-2 rounded-lg hover:bg-atlas-orange-soft/70 transition-colors"
                               >
-                                <div>
-                                  <p className="text-sm font-semibold text-atlas-black group-hover:text-atlas-orange transition-colors">
-                                    {service.title}
+                                <div className="min-w-0">
+                                  <p className="text-sm font-semibold text-atlas-black group-hover:text-atlas-orange transition-colors leading-snug">
+                                    {service.shortTitle || service.title}
                                   </p>
                                   <p className="text-xs text-neutral-600 line-clamp-1">
                                     {service.oneLiner}

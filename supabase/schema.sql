@@ -48,7 +48,7 @@ create index if not exists idx_projects_slug on public.projects (slug);
 create table if not exists public.services (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
-  group_key text not null check (group_key in ('operationeel', 'planning-advies', 'totaaloplossingen')),
+  group_key text not null check (group_key in ('operationeel', 'planning-advies', 'totaaloplossingen', 'schoonmaak')),
   title text not null,
   short_description text not null default '',
   hero_promise text not null default '',
@@ -64,6 +64,11 @@ create table if not exists public.services (
   seo jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.services drop constraint if exists services_group_key_check;
+alter table public.services
+  add constraint services_group_key_check
+  check (group_key in ('operationeel', 'planning-advies', 'totaaloplossingen', 'schoonmaak'));
 
 create index if not exists idx_services_status_order on public.services (status, display_order);
 

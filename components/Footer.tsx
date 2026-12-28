@@ -136,6 +136,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={`${getLocalizedPath('services', locale)}#schoonmaak`}
+                  className="text-neutral-200 hover:text-atlas-orange font-semibold transition-colors"
+                >
+                  Atlas Holland Cleaning
+                </Link>
+              </li>
               <li className="pt-1">
                 <Link
                   href={getLocalizedPath('services', locale)}

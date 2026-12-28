@@ -18,6 +18,7 @@ export const PUBLIC_UI = {
         operationeel: 'Operationeel op locatie',
         'planning-advies': 'Planning & advies',
         totaaloplossingen: 'Totaaloplossingen',
+        schoonmaak: 'Atlas Holland Cleaning',
       },
     },
     projects: {
@@ -136,6 +137,7 @@ export const PUBLIC_UI = {
         operationeel: 'On-site Operations',
         'planning-advies': 'Planning & Consultancy',
         totaaloplossingen: 'Turnkey Traffic Solutions',
+        schoonmaak: 'Atlas Holland Cleaning',
       },
     },
     projects: {

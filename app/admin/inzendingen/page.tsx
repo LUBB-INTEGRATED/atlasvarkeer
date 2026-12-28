@@ -58,6 +58,14 @@ const PAYLOAD_FIELD_LABELS: Record<string, { nl: string; en: string }> = {
     nl: 'Aantal verkeersregelaars',
     en: 'Number of traffic controllers',
   },
+  schoonmaakFrequentie: {
+    nl: 'Schoonmaakfrequentie',
+    en: 'Cleaning frequency',
+  },
+  geschatteOppervlakte: {
+    nl: 'Geschatte oppervlakte / omvang',
+    en: 'Approx. area / scope',
+  },
   soortWerkzaamheden: { nl: 'Soort werkzaamheden', en: 'Type of works' },
   spoed: { nl: 'Spoedinzet', en: 'Emergency deployment' },
   toelichting: { nl: 'Toelichting', en: 'Additional notes' },
@@ -562,6 +570,22 @@ export default function AdminInzendingenPage() {
           icon: <Users className="w-4 h-4 text-atlas-orange" />,
         });
         consumedKeys.add('aantalVerkeersregelaars');
+      }
+      if (p.schoonmaakFrequentie) {
+        detailItems.push({
+          label: formatFieldLabel('schoonmaakFrequentie'),
+          value: String(p.schoonmaakFrequentie),
+          icon: <Clock className="w-4 h-4 text-atlas-orange" />,
+        });
+        consumedKeys.add('schoonmaakFrequentie');
+      }
+      if (p.geschatteOppervlakte) {
+        detailItems.push({
+          label: formatFieldLabel('geschatteOppervlakte'),
+          value: String(p.geschatteOppervlakte),
+          icon: <Building2 className="w-4 h-4 text-atlas-orange" />,
+        });
+        consumedKeys.add('geschatteOppervlakte');
       }
       if (p.soortWerkzaamheden) {
         detailItems.push({

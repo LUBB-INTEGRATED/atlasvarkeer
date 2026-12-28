@@ -58,9 +58,26 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
             };
           });
 
-          const nlServices = (saved.services || DEFAULT_CMS_SNAPSHOT.services).map((s) => {
+          const defaultNlCleaningServices = DEFAULT_CMS_SNAPSHOT.services.filter(
+            (s) => s.group === 'schoonmaak'
+          );
+          const defaultEnCleaningServices = defaultEnServices.filter(
+            (s) => s.group === 'schoonmaak'
+          );
+
+          const rawNlServices = saved.services || DEFAULT_CMS_SNAPSHOT.services;
+          const hydratedNlServices = rawNlServices.some((s) => s.group === 'schoonmaak')
+            ? rawNlServices
+            : [...rawNlServices, ...defaultNlCleaningServices];
+
+          const rawEnServices = saved.servicesEn || defaultEnServices;
+          const hydratedEnServices = rawEnServices.some((s) => s.group === 'schoonmaak')
+            ? rawEnServices
+            : [...rawEnServices, ...defaultEnCleaningServices];
+
+          const nlServices = hydratedNlServices.map((s) => {
             const enMatch =
-              (saved.servicesEn || defaultEnServices).find((e) => e.id === s.id) ||
+              hydratedEnServices.find((e) => e.id === s.id) ||
               defaultEnServices.find((e) => e.id === s.id);
             return {
               ...s,
@@ -114,12 +131,30 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
             base: typeof DEFAULT_CMS_SNAPSHOT.pages,
             incoming?: Partial<typeof DEFAULT_CMS_SNAPSHOT.pages>
           ): typeof DEFAULT_CMS_SNAPSHOT.pages => {
+            const incomingGroups = incoming?.servicesOverview?.groups;
+            const defaultCleaningGroup = base.servicesOverview.groups.find(
+              (g) => g.key === 'schoonmaak'
+            );
+            const mergedGroups = incomingGroups
+              ? incomingGroups.some((g) => g.key === 'schoonmaak')
+                ? incomingGroups
+                : defaultCleaningGroup
+                ? [...incomingGroups, defaultCleaningGroup]
+                : incomingGroups
+              : base.servicesOverview.groups;
+
             const merged: typeof DEFAULT_CMS_SNAPSHOT.pages = {
               ...base,
               ...(incoming || {}),
               home: {
                 ...base.home,
                 ...(incoming?.home || {}),
+                cleaningSection: incoming?.home?.cleaningSection || base.home.cleaningSection,
+              },
+              servicesOverview: {
+                ...base.servicesOverview,
+                ...(incoming?.servicesOverview || {}),
+                groups: mergedGroups,
               },
             };
             if (merged.home?.qualitySection?.certificates) {
@@ -144,6 +179,15 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
             return merged;
           };
 
+          const existingMedia = saved.media || DEFAULT_CMS_SNAPSHOT.media;
+          const missingDefaultMedia = DEFAULT_CMS_SNAPSHOT.media.filter(
+            (dm) => !existingMedia.some((em) => em.url === dm.url)
+          );
+          const mergedMedia =
+            missingDefaultMedia.length > 0
+              ? [...existingMedia, ...missingDefaultMedia]
+              : existingMedia;
+
           resolve({
             settings: normalizeLegacySettings(
               DEFAULT_CMS_SNAPSHOT.settings,
@@ -162,9 +206,9 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
               saved.pagesEn
             ),
             projectsEn: saved.projectsEn || defaultEnProjects,
-            servicesEn: saved.servicesEn || defaultEnServices,
+            servicesEn: hydratedEnServices,
             vacanciesEn: saved.vacanciesEn || defaultEnVacancies,
-            media: saved.media || DEFAULT_CMS_SNAPSHOT.media,
+            media: mergedMedia,
             submissions: saved.submissions || DEFAULT_CMS_SNAPSHOT.submissions,
           });
         } else {

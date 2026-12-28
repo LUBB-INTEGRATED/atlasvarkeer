@@ -1,4 +1,4 @@
-export type ServiceGroupKey = 'operationeel' | 'planning-advies' | 'totaaloplossingen';
+export type ServiceGroupKey = 'operationeel' | 'planning-advies' | 'totaaloplossingen' | 'schoonmaak';
 
 export interface CmsImage {
   url: string;
@@ -201,6 +201,19 @@ export interface CmsTestimonialItem {
   photoUrl?: string;
 }
 
+export interface HomeCleaningSectionContent {
+  visible: boolean;
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  highlights: string[];
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+}
+
 export interface HomePageContent {
   seo: CmsSeo;
   hero: {
@@ -238,6 +251,7 @@ export interface HomePageContent {
     subtitle: string;
     allServicesLabel: string;
   };
+  cleaningSection?: HomeCleaningSectionContent;
   ctaBand: {
     visible: boolean;
     badge: string;

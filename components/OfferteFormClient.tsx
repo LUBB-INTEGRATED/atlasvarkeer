@@ -26,14 +26,39 @@ export function OfferteFormClient() {
 
   const searchParams = useSearchParams();
   const dienstParam = searchParams.get('dienst') || searchParams.get('service');
+  const categorieParam = (
+    searchParams.get('categorie') ||
+    searchParams.get('category') ||
+    ''
+  ).toLowerCase();
+
+  const isCleaningCategoryParam =
+    categorieParam === 'schoonmaak' || categorieParam === 'cleaning';
+
+  const matchedDienstParam = dienstParam
+    ? publishedServices.find(
+        (s) => s.slug === dienstParam || s.slugEn === dienstParam
+      )
+    : undefined;
+
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'traffic' | 'cleaning'>(() => {
+    if (matchedDienstParam?.group === 'schoonmaak' || isCleaningCategoryParam) {
+      return 'cleaning';
+    }
+    if (matchedDienstParam) {
+      return 'traffic';
+    }
+    return 'all';
+  });
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedServices, setSelectedServices] = useState<string[]>(() => {
     if (dienstParam) {
-      const matched = publishedServices.find(
-        (s) => s.slug === dienstParam || s.slugEn === dienstParam
-      );
-      return [matched?.slug || dienstParam];
+      return [matchedDienstParam?.slug || dienstParam];
+    }
+    if (isCleaningCategoryParam) {
+      const firstCleaning = publishedServices.find((s) => s.group === 'schoonmaak');
+      if (firstCleaning) return [firstCleaning.slug];
     }
     return [publishedServices[0]?.slug || 'verkeersregelaars'];
   });
@@ -46,6 +71,10 @@ export function OfferteFormClient() {
   const [meerdaags, setMeerdaags] = useState<'nee' | 'ja'>('nee');
   const [einddatum, setEinddatum] = useState('');
   const [aantalRegelaars, setAantalRegelaars] = useState('2');
+  const [schoonmaakFrequentie, setSchoonmaakFrequentie] = useState(() =>
+    locale === 'en' ? 'One-off cleaning' : 'Eenmalig'
+  );
+  const [geschatteOppervlakte, setGeschatteOppervlakte] = useState('');
   const [soortWerkzaamheden, setSoortWerkzaamheden] = useState('');
   const [opmerkingen, setOpmerkingen] = useState('');
 
@@ -58,6 +87,27 @@ export function OfferteFormClient() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const trafficServices = publishedServices.filter((s) => s.group !== 'schoonmaak');
+  const cleaningServices = publishedServices.filter((s) => s.group === 'schoonmaak');
+
+  const visibleStep1Services =
+    categoryFilter === 'cleaning'
+      ? cleaningServices
+      : categoryFilter === 'traffic'
+      ? trafficServices
+      : publishedServices;
+
+  const selectedTrafficCount = selectedServices.filter((slug) =>
+    trafficServices.some((s) => s.slug === slug)
+  ).length;
+  const selectedCleaningCount = selectedServices.filter((slug) =>
+    cleaningServices.some((s) => s.slug === slug)
+  ).length;
+
+  const hasTrafficSelected =
+    selectedTrafficCount > 0 || (selectedCleaningCount === 0 && selectedServices.length > 0);
+  const hasCleaningSelected = selectedCleaningCount > 0;
 
   const toggleService = (slug: string) => {
     setSelectedServices((prev) =>
@@ -150,7 +200,7 @@ export function OfferteFormClient() {
     e.preventDefault();
     if (!validateStep3()) return;
 
-    const payload = {
+    const payload: Record<string, unknown> = {
       bedrijf: bedrijf.trim(),
       gekozenDiensten: selectedServices,
       locatie: locatie.trim(),
@@ -159,7 +209,13 @@ export function OfferteFormClient() {
       eindtijd,
       meerdaagseInzet: meerdaags === 'ja',
       einddatum: meerdaags === 'ja' ? einddatum : undefined,
-      aantalVerkeersregelaars: aantalRegelaars,
+      ...(hasTrafficSelected ? { aantalVerkeersregelaars: aantalRegelaars } : {}),
+      ...(hasCleaningSelected
+        ? {
+            schoonmaakFrequentie,
+            geschatteOppervlakte: geschatteOppervlakte.trim() || undefined,
+          }
+        : {}),
       soortWerkzaamheden: soortWerkzaamheden.trim(),
       opmerkingen: opmerkingen.trim() || undefined,
       privacyAccepted,
@@ -225,6 +281,17 @@ export function OfferteFormClient() {
                     </span>{' '}
                     {uitvoerdatum} ({begintijd} – {eindtijd})
                   </p>
+                  {hasCleaningSelected && (
+                    <p className="text-atlas-ink">
+                      <span className="font-semibold">
+                        {locale === 'en' ? 'Cleaning frequency:' : 'Frequentie:'}
+                      </span>{' '}
+                      {schoonmaakFrequentie}
+                      {geschatteOppervlakte.trim()
+                        ? ` · ${geschatteOppervlakte.trim()}`
+                        : ''}
+                    </p>
+                  )}
                   <p className="text-atlas-ink">
                     <span className="font-semibold">
                       {locale === 'en' ? 'Contact person:' : 'Contactpersoon:'}
@@ -349,9 +416,74 @@ export function OfferteFormClient() {
                         </p>
                       </div>
 
+                      {/* Interactive Category Filter Tabs */}
+                      {cleaningServices.length > 0 && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
+                          <div
+                            role="tablist"
+                            aria-label={
+                              locale === 'en'
+                                ? 'Filter services by division'
+                                : 'Filter diensten op divisie'
+                            }
+                            className="inline-flex flex-wrap items-center gap-1.5 bg-atlas-grey p-1.5 rounded-2xl border border-neutral-200"
+                          >
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={categoryFilter === 'all'}
+                              onClick={() => setCategoryFilter('all')}
+                              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                                categoryFilter === 'all'
+                                  ? 'bg-atlas-black text-white shadow-xs'
+                                  : 'text-atlas-ink hover:text-atlas-black'
+                              }`}
+                            >
+                              {locale === 'en'
+                                ? `All (${publishedServices.length})`
+                                : `Alle (${publishedServices.length})`}
+                            </button>
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={categoryFilter === 'traffic'}
+                              onClick={() => setCategoryFilter('traffic')}
+                              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                                categoryFilter === 'traffic'
+                                  ? 'bg-atlas-black text-white shadow-xs'
+                                  : 'text-atlas-ink hover:text-atlas-black'
+                              }`}
+                            >
+                              {locale === 'en'
+                                ? `Traffic & Safety (${trafficServices.length})`
+                                : `Verkeer & Veiligheid (${trafficServices.length})`}
+                            </button>
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={categoryFilter === 'cleaning'}
+                              onClick={() => setCategoryFilter('cleaning')}
+                              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                                categoryFilter === 'cleaning'
+                                  ? 'bg-atlas-orange text-white shadow-xs'
+                                  : 'text-atlas-ink hover:text-atlas-orange'
+                              }`}
+                            >
+                              {`Atlas Holland Cleaning (${cleaningServices.length})`}
+                            </button>
+                          </div>
+
+                          <p className="text-xs font-semibold text-neutral-500">
+                            {selectedServices.length}{' '}
+                            {locale === 'en' ? 'selected' : 'geselecteerd'}
+                          </p>
+                        </div>
+                      )}
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        {publishedServices.map((service) => {
+                        {visibleStep1Services.map((service) => {
                           const isSelected = selectedServices.includes(service.slug);
+                          const isCleaningSrv = service.group === 'schoonmaak';
                           return (
                             <button
                               key={service.id || service.slug}
@@ -364,7 +496,12 @@ export function OfferteFormClient() {
                                   : 'border-neutral-200 hover:border-neutral-300 bg-white'
                               }`}
                             >
-                              <div>
+                              <div className="min-w-0">
+                                {categoryFilter === 'all' && isCleaningSrv && (
+                                  <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-atlas-orange mb-0.5">
+                                    Atlas Holland Cleaning
+                                  </p>
+                                )}
                                 <p className="font-bold text-sm sm:text-base text-atlas-black">
                                   {service.title}
                                 </p>
@@ -438,8 +575,8 @@ export function OfferteFormClient() {
                             onChange={(e) => setLocatie(e.target.value)}
                             placeholder={
                               locale === 'en'
-                                ? 'Street name, intersection or city'
-                                : 'Straatnaam, kruispunt of plaatsnaam'
+                                ? 'Street name, project site or city'
+                                : 'Straatnaam, projectlocatie of plaatsnaam'
                             }
                             className={`w-full rounded-xl border px-4 py-3.5 text-sm text-atlas-black focus:outline-none focus:ring-2 ${
                               errors.locatie
@@ -483,7 +620,11 @@ export function OfferteFormClient() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                      <div
+                        className={`grid grid-cols-1 ${
+                          hasTrafficSelected ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+                        } gap-6`}
+                      >
                         <div>
                           <label
                             htmlFor="off-begintijd"
@@ -516,54 +657,145 @@ export function OfferteFormClient() {
                           />
                         </div>
 
-                        <div>
-                          <label
-                            htmlFor="off-aantal"
-                            className="block text-sm font-bold text-atlas-black mb-2"
-                          >
-                            {locale === 'en'
-                              ? 'Number of traffic controllers'
-                              : 'Aantal verkeersregelaars'}
-                          </label>
-                          <select
-                            id="off-aantal"
-                            value={aantalRegelaars}
-                            onChange={(e) => setAantalRegelaars(e.target.value)}
-                            className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3.5 text-sm text-atlas-black font-medium focus:border-atlas-orange focus:outline-none"
-                          >
-                            <option value="1">
+                        {hasTrafficSelected && (
+                          <div>
+                            <label
+                              htmlFor="off-aantal"
+                              className="block text-sm font-bold text-atlas-black mb-2"
+                            >
                               {locale === 'en'
-                                ? '1 traffic controller'
-                                : '1 verkeersregelaar'}
-                            </option>
-                            <option value="2">
-                              {locale === 'en'
-                                ? '2 traffic controllers'
-                                : '2 verkeersregelaars'}
-                            </option>
-                            <option value="3-4">
-                              {locale === 'en'
-                                ? '3 to 4 traffic controllers'
-                                : '3 tot 4 verkeersregelaars'}
-                            </option>
-                            <option value="5-10">
-                              {locale === 'en'
-                                ? '5 to 10 traffic controllers'
-                                : '5 tot 10 verkeersregelaars'}
-                            </option>
-                            <option value="10+">
-                              {locale === 'en'
-                                ? 'More than 10 / By consultation'
-                                : 'Meer dan 10 / In overleg'}
-                            </option>
-                            <option value="Advies gewenst">
-                              {locale === 'en'
-                                ? 'Not yet known (advice requested)'
-                                : 'Nog niet bekend (graag advies)'}
-                            </option>
-                          </select>
-                        </div>
+                                ? 'Number of traffic controllers'
+                                : 'Aantal verkeersregelaars'}
+                            </label>
+                            <select
+                              id="off-aantal"
+                              value={aantalRegelaars}
+                              onChange={(e) => setAantalRegelaars(e.target.value)}
+                              className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3.5 text-sm text-atlas-black font-medium focus:border-atlas-orange focus:outline-none"
+                            >
+                              <option value="1">
+                                {locale === 'en'
+                                  ? '1 traffic controller'
+                                  : '1 verkeersregelaar'}
+                              </option>
+                              <option value="2">
+                                {locale === 'en'
+                                  ? '2 traffic controllers'
+                                  : '2 verkeersregelaars'}
+                              </option>
+                              <option value="3-4">
+                                {locale === 'en'
+                                  ? '3 to 4 traffic controllers'
+                                  : '3 tot 4 verkeersregelaars'}
+                              </option>
+                              <option value="5-10">
+                                {locale === 'en'
+                                  ? '5 to 10 traffic controllers'
+                                  : '5 tot 10 verkeersregelaars'}
+                              </option>
+                              <option value="10+">
+                                {locale === 'en'
+                                  ? 'More than 10 / By consultation'
+                                  : 'Meer dan 10 / In overleg'}
+                              </option>
+                              <option value="Advies gewenst">
+                                {locale === 'en'
+                                  ? 'Not yet known (advice requested)'
+                                  : 'Nog niet bekend (graag advies)'}
+                              </option>
+                            </select>
+                          </div>
+                        )}
                       </div>
+
+                      {/* Cleaning-specific adaptive fields */}
+                      {hasCleaningSelected && (
+                        <div className="bg-atlas-grey/70 rounded-2xl p-5 border border-neutral-200 space-y-4">
+                          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-atlas-orange">
+                            {locale === 'en'
+                              ? 'Atlas Holland Cleaning — Scope & Frequency'
+                              : 'Atlas Holland Cleaning — Omvang & Frequentie'}
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                              <label
+                                htmlFor="off-schoonmaak-frequentie"
+                                className="block text-sm font-bold text-atlas-black mb-2"
+                              >
+                                {locale === 'en'
+                                  ? 'Cleaning frequency'
+                                  : 'Gewenste frequentie'}
+                              </label>
+                              <select
+                                id="off-schoonmaak-frequentie"
+                                value={schoonmaakFrequentie}
+                                onChange={(e) => setSchoonmaakFrequentie(e.target.value)}
+                                className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3.5 text-sm text-atlas-black font-medium focus:border-atlas-orange focus:outline-none"
+                              >
+                                <option value={locale === 'en' ? 'One-off cleaning' : 'Eenmalig'}>
+                                  {locale === 'en'
+                                    ? 'One-off cleaning / handover'
+                                    : 'Eenmalige schoonmaak / oplevering'}
+                                </option>
+                                <option value={locale === 'en' ? 'Daily' : 'Dagelijks'}>
+                                  {locale === 'en' ? 'Daily' : 'Dagelijks'}
+                                </option>
+                                <option
+                                  value={
+                                    locale === 'en'
+                                      ? 'Multiple times per week'
+                                      : 'Meerdere keren per week'
+                                  }
+                                >
+                                  {locale === 'en'
+                                    ? 'Multiple times per week (2–4×)'
+                                    : 'Meerdere keren per week (2–4×)'}
+                                </option>
+                                <option value={locale === 'en' ? 'Weekly' : 'Wekelijks'}>
+                                  {locale === 'en' ? 'Weekly' : 'Wekelijks'}
+                                </option>
+                                <option
+                                  value={
+                                    locale === 'en'
+                                      ? 'Periodic (monthly / quarterly)'
+                                      : 'Periodiek (maandelijks / per kwartaal)'
+                                  }
+                                >
+                                  {locale === 'en'
+                                    ? 'Periodic (monthly / quarterly)'
+                                    : 'Periodiek (maandelijks / per kwartaal)'}
+                                </option>
+                              </select>
+                            </div>
+
+                            <div>
+                              <label
+                                htmlFor="off-oppervlakte"
+                                className="block text-sm font-bold text-atlas-black mb-2"
+                              >
+                                {locale === 'en'
+                                  ? 'Approx. area / quantity'
+                                  : 'Geschatte oppervlakte / omvang'}{' '}
+                                <span className="text-neutral-400 font-normal">
+                                  {locale === 'en' ? '(optional)' : '(optioneel)'}
+                                </span>
+                              </label>
+                              <input
+                                id="off-oppervlakte"
+                                type="text"
+                                value={geschatteOppervlakte}
+                                onChange={(e) => setGeschatteOppervlakte(e.target.value)}
+                                placeholder={
+                                  locale === 'en'
+                                    ? 'E.g. 850 m², 4 cabins, 240 solar panels...'
+                                    : 'Bijv. 850 m², 4 bouwketen, 240 zonnepanelen...'
+                                }
+                                className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3.5 text-sm text-atlas-black focus:border-atlas-orange focus:outline-none"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
                         <div>
@@ -641,7 +873,11 @@ export function OfferteFormClient() {
                           value={soortWerkzaamheden}
                           onChange={(e) => setSoortWerkzaamheden(e.target.value)}
                           placeholder={
-                            locale === 'en'
+                            hasCleaningSelected && !hasTrafficSelected
+                              ? locale === 'en'
+                                ? 'E.g. handover cleaning for 12 apartments, weekly office cleaning, solar array wash...'
+                                : 'Bijv. opleverschoonmaak 12 woningen, wekelijkse kantoorschoonmaak, zonnepanelen...'
+                              : locale === 'en'
                               ? 'E.g. asphalting, crane setup, cable & utility works, event...'
                               : 'Bijv. asfaltering, kraanopstelling, kabel- en leidingwerk, evenement...'
                           }

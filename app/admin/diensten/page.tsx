@@ -29,11 +29,13 @@ export default function AdminDienstenPage() {
   );
   const [serviceToDelete, setServiceToDelete] =
     useState<CmsServiceItem | null>(null);
+  const [groupFilter, setGroupFilter] = useState<'all' | ServiceGroupKey>('all');
 
   const groups: { key: ServiceGroupKey; label: string }[] = [
     { key: 'operationeel', label: t.services.groupOperationeel },
     { key: 'planning-advies', label: t.services.groupPlanning },
     { key: 'totaaloplossingen', label: t.services.groupTotaal },
+    { key: 'schoonmaak', label: t.services.groupSchoonmaak },
   ];
 
   const getGroupLabel = (key: ServiceGroupKey) => {
@@ -44,6 +46,11 @@ export default function AdminDienstenPage() {
   const sortedServices = [...services].sort(
     (a, b) => a.displayOrder - b.displayOrder
   );
+
+  const visibleServices =
+    groupFilter === 'all'
+      ? sortedServices
+      : sortedServices.filter((s) => s.group === groupFilter);
 
   const useEnDefaults = editLocale === 'en' || isEn;
   const serviceBasePath = editLocale === 'en' ? '/en/services' : '/diensten';
@@ -154,9 +161,43 @@ export default function AdminDienstenPage() {
           </button>
         </div>
 
+        {/* Category Filter Tabs */}
+        <div className="bg-white rounded-2xl border border-neutral-200 p-2 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setGroupFilter('all')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+              groupFilter === 'all'
+                ? 'bg-atlas-black text-white'
+                : 'text-atlas-ink hover:bg-atlas-grey'
+            }`}
+          >
+            {isEn ? `All (${sortedServices.length})` : `Alle (${sortedServices.length})`}
+          </button>
+          {groups.map((g) => {
+            const count = sortedServices.filter((s) => s.group === g.key).length;
+            return (
+              <button
+                key={g.key}
+                type="button"
+                onClick={() => setGroupFilter(g.key)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  groupFilter === g.key
+                    ? 'bg-atlas-orange text-white'
+                    : 'text-atlas-ink hover:bg-atlas-grey'
+                }`}
+              >
+                {g.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
         {/* Services List */}
         <div className="bg-white rounded-2xl border border-neutral-200 divide-y divide-neutral-200 overflow-hidden">
-          {sortedServices.map((srv, idx) => (
+          {visibleServices.map((srv) => {
+            const idx = sortedServices.findIndex((s) => s.id === srv.id);
+            return (
             <div
               key={srv.id}
               className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-atlas-grey/30 transition-colors"
@@ -267,7 +308,8 @@ export default function AdminDienstenPage() {
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

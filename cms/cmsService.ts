@@ -909,8 +909,35 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       return next;
     };
 
-    const normalizeLegacyPages = (p: PagesContent): PagesContent => {
-      const next = { ...p };
+    const normalizeLegacyPages = (
+      p: PagesContent,
+      defaultBase: PagesContent
+    ): PagesContent => {
+      const incomingGroups = p.servicesOverview?.groups;
+      const defaultCleaningGroup = defaultBase.servicesOverview.groups.find(
+        (g) => g.key === 'schoonmaak'
+      );
+      const mergedGroups = incomingGroups
+        ? incomingGroups.some((g) => g.key === 'schoonmaak')
+          ? incomingGroups
+          : defaultCleaningGroup
+          ? [...incomingGroups, defaultCleaningGroup]
+          : incomingGroups
+        : defaultBase.servicesOverview.groups;
+
+      const next: PagesContent = {
+        ...p,
+        home: {
+          ...defaultBase.home,
+          ...p.home,
+          cleaningSection: p.home?.cleaningSection || defaultBase.home.cleaningSection,
+        },
+        servicesOverview: {
+          ...defaultBase.servicesOverview,
+          ...p.servicesOverview,
+          groups: mergedGroups,
+        },
+      };
       if (next.home?.qualitySection?.certificates) {
         next.home = {
           ...next.home,
@@ -937,7 +964,8 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       (siteMap.get('settings') as SiteSettings) || localSnap.settings
     );
     const pages = normalizeLegacyPages(
-      (siteMap.get('pages') as PagesContent) || localSnap.pages
+      (siteMap.get('pages') as PagesContent) || localSnap.pages,
+      DEFAULT_CMS_SNAPSHOT.pages
     );
     const settingsEn = normalizeLegacySettings(
       (siteMap.get('settings_en') as SiteSettings) ||
@@ -949,7 +977,8 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       (siteMap.get('pages_en') as PagesContent) ||
         localSnap.pagesEn ||
         DEFAULT_CMS_SNAPSHOT.pagesEn ||
-        DEFAULT_CMS_SNAPSHOT.pages
+        DEFAULT_CMS_SNAPSHOT.pages,
+      DEFAULT_CMS_SNAPSHOT.pagesEn || DEFAULT_CMS_SNAPSHOT.pages
     );
 
     const projectsEn: ProjectItem[] =
@@ -958,11 +987,23 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       DEFAULT_CMS_SNAPSHOT.projectsEn ||
       [];
 
-    const servicesEn: CmsServiceItem[] =
+    const defaultNlCleaningServices = DEFAULT_CMS_SNAPSHOT.services.filter(
+      (s) => s.group === 'schoonmaak'
+    );
+    const defaultEnCleaningServices = (
+      DEFAULT_CMS_SNAPSHOT.servicesEn || []
+    ).filter((s) => s.group === 'schoonmaak');
+
+    const rawServicesEn: CmsServiceItem[] =
       (siteMap.get('services_en_backup') as CmsServiceItem[]) ||
       localSnap.servicesEn ||
       DEFAULT_CMS_SNAPSHOT.servicesEn ||
       [];
+    const servicesEn: CmsServiceItem[] = rawServicesEn.some(
+      (s) => s.group === 'schoonmaak'
+    )
+      ? rawServicesEn
+      : [...rawServicesEn, ...defaultEnCleaningServices];
 
     const vacanciesEn: CmsVacancyItem[] =
       (siteMap.get('vacancies_en_backup') as CmsVacancyItem[]) ||
@@ -985,10 +1026,16 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       };
     });
 
-    const rawServices: CmsServiceItem[] =
+    const rawServicesFromDb: CmsServiceItem[] =
       srvRes.data && srvRes.data.length > 0
         ? srvRes.data.map((r) => mapRowToService(r as Record<string, unknown>))
         : (siteMap.get('services_backup') as CmsServiceItem[]) || localSnap.services;
+
+    const rawServices: CmsServiceItem[] = rawServicesFromDb.some(
+      (s) => s.group === 'schoonmaak'
+    )
+      ? rawServicesFromDb
+      : [...rawServicesFromDb, ...defaultNlCleaningServices];
 
     const services: CmsServiceItem[] = rawServices.map((s, idx) => {
       const enMatch =
@@ -1015,10 +1062,18 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       };
     });
 
-    const media: MediaAsset[] =
+    const rawMedia: MediaAsset[] =
       mediaRes.data && mediaRes.data.length > 0
         ? mediaRes.data.map((r) => mapRowToMedia(r as Record<string, unknown>))
         : (siteMap.get('media_backup') as MediaAsset[]) || localSnap.media;
+
+    const missingDefaultMedia = DEFAULT_CMS_SNAPSHOT.media.filter(
+      (dm) => !rawMedia.some((rm) => rm.url === dm.url)
+    );
+    const media: MediaAsset[] =
+      missingDefaultMedia.length > 0
+        ? [...rawMedia, ...missingDefaultMedia]
+        : rawMedia;
 
     const submissions: FormSubmission[] =
       subRes.data && subRes.data.length > 0

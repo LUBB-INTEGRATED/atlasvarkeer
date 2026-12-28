@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   ShieldCheck,
@@ -35,7 +36,16 @@ export default function HomePage() {
     .filter((s) => s.status === 'published')
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
-  const featuredServices = publishedServices.filter((s) => s.featuredOnHome);
+  const featuredServices = publishedServices.filter(
+    (s) => s.featuredOnHome && s.group !== 'schoonmaak'
+  );
+
+  const cleaningServices = publishedServices.filter(
+    (s) => s.group === 'schoonmaak'
+  );
+  const cleaningSection = home.cleaningSection;
+  const heroCleaningCards = cleaningServices.slice(0, 2);
+  const secondaryCleaningCards = cleaningServices.slice(2);
 
   const featuredProjects = [...projects]
     .filter((p) => p.status === 'published' && p.featured)
@@ -191,6 +201,163 @@ export default function HomePage() {
                 <ArrowUpRight className="w-4 h-4" strokeWidth={2.25} />
               </Link>
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3B. ATLAS HOLLAND CLEANING SHOWCASE */}
+      {cleaningSection?.visible && cleaningServices.length > 0 && (
+        <section
+          id="cleaning"
+          className="bg-atlas-grey py-16 md:py-24 border-t border-neutral-200/70 scroll-mt-24"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 md:mb-14">
+              <div className="lg:col-span-7">
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-atlas-orange mb-3">
+                  {cleaningSection.eyebrow}
+                </p>
+                <h2 className="text-3xl sm:text-5xl font-extrabold text-atlas-black tracking-tight leading-[1.1] text-balance">
+                  <span className="block">{cleaningSection.titleLine1}</span>
+                  <span className="text-atlas-orange">{cleaningSection.titleLine2}</span>
+                </h2>
+                <p className="mt-4 text-base sm:text-lg text-atlas-ink/85 leading-relaxed max-w-2xl">
+                  {cleaningSection.subtitle}
+                </p>
+
+                {cleaningSection.highlights && cleaningSection.highlights.length > 0 && (
+                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-atlas-black">
+                    {cleaningSection.highlights.map((item, idx) => (
+                      <React.Fragment key={`${item}-${idx}`}>
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="text-neutral-400">
+                            ·
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5">
+                          <CheckCircle2
+                            className="w-4 h-4 text-atlas-orange shrink-0"
+                            strokeWidth={2}
+                          />
+                          <span>{item}</span>
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3">
+                <Link
+                  href={localizeHref(
+                    cleaningSection.primaryCtaHref || '/offerte-aanvragen?categorie=schoonmaak',
+                    locale
+                  )}
+                  className="inline-flex items-center gap-2 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-full transition-colors shadow-md whitespace-nowrap"
+                >
+                  <span>{cleaningSection.primaryCtaLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.25} />
+                </Link>
+                <Link
+                  href={localizeHref(
+                    cleaningSection.secondaryCtaHref || '/diensten#schoonmaak',
+                    locale
+                  )}
+                  className="inline-flex items-center gap-2 bg-white hover:bg-atlas-black hover:text-white text-atlas-black border border-neutral-300 hover:border-atlas-black font-bold text-sm sm:text-base px-5 py-3.5 rounded-full transition-colors whitespace-nowrap"
+                >
+                  <span>{cleaningSection.secondaryCtaLabel}</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={2} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Top Row: 2 Signature Cleaning Specialties (Asymmetric Editorial Bento) */}
+            {heroCleaningCards.length > 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                {heroCleaningCards.map((service, idx) => {
+                  const imgUrl = service.cardImage?.url || service.imageUrl;
+                  const imgAlt = service.cardImage?.alt || service.imageAlt || service.title;
+                  return (
+                    <FadeIn key={service.id || service.slug} delay={idx * 0.07}>
+                      <Link
+                        href={getLocalizedPath('serviceDetail', locale, service.slug)}
+                        className="group relative block rounded-[20px] overflow-hidden bg-atlas-black shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 aspect-[16/10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-orange"
+                      >
+                        <AtlasPhoto
+                          src={imgUrl}
+                          alt={imgAlt}
+                          className="w-full h-full"
+                          imgClassName="group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-atlas-black/95 via-atlas-black/45 to-transparent"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col justify-end">
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-atlas-orange transition-colors leading-snug">
+                            {service.title}
+                          </h3>
+                          <p className="mt-2 text-sm text-neutral-200 leading-relaxed line-clamp-2 max-w-xl">
+                            {service.oneLiner}
+                          </p>
+                          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-atlas-orange group-hover:gap-2.5 transition-all">
+                            <span>
+                              {locale === 'en' ? 'Learn more' : 'Meer informatie'}
+                            </span>
+                            <ArrowRight className="w-4 h-4" strokeWidth={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </FadeIn>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Bottom Row: 4 Complementary Cleaning Services */}
+            {secondaryCleaningCards.length > 0 && (
+              <div className="mt-6 lg:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {secondaryCleaningCards.map((service, idx) => {
+                  const imgUrl = service.cardImage?.url || service.imageUrl;
+                  const imgAlt = service.cardImage?.alt || service.imageAlt || service.title;
+                  return (
+                    <FadeIn key={service.id || service.slug} delay={idx * 0.06}>
+                      <Link
+                        href={getLocalizedPath('serviceDetail', locale, service.slug)}
+                        className="group bg-white rounded-[18px] border border-neutral-200/85 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-orange"
+                      >
+                        <div className="aspect-[16/10] w-full overflow-hidden">
+                          <AtlasPhoto
+                            src={imgUrl}
+                            alt={imgAlt}
+                            className="w-full h-full"
+                            imgClassName="group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="p-5 flex flex-col flex-1 justify-between">
+                          <div>
+                            <h3 className="text-lg font-extrabold text-atlas-black group-hover:text-atlas-orange transition-colors leading-snug">
+                              {service.shortTitle || service.title}
+                            </h3>
+                            <p className="mt-2 text-xs sm:text-sm text-atlas-ink/80 leading-relaxed line-clamp-2">
+                              {service.oneLiner}
+                            </p>
+                          </div>
+                          <div className="mt-4 pt-3 border-t border-neutral-100">
+                            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-atlas-orange group-hover:gap-2.5 transition-all">
+                              <span>
+                                {locale === 'en' ? 'Learn more' : 'Meer informatie'}
+                              </span>
+                              <ArrowRight className="w-4 h-4" strokeWidth={2} />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </FadeIn>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </section>
       )}
