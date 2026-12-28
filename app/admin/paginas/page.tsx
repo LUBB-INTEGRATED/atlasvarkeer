@@ -824,8 +824,8 @@ function AdminPaginasInner() {
                   '3B. Atlas Holland Cleaning Section'
                 )}
                 subtitle={tx(
-                  'Uitgelichte schoonmaakdivisie op de homepagina met alle 6 schoonmaakdiensten',
-                  'Featured cleaning division showcase on the homepage with all 6 cleaning services'
+                  'Uitgelichte schoonmaakdivisie op de homepagina met alle 7 schoonmaakdiensten',
+                  'Featured cleaning division showcase on the homepage with all 7 cleaning services'
                 )}
                 visible={cleaningSec.visible}
                 onToggleVisible={(v) => updateCleaning({ visible: v })}

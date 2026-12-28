@@ -5,15 +5,129 @@ import {
   ServiceGroupKey,
 } from './types';
 
+export interface CleaningWorkflowStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface CleaningPageBriefContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  servicesSectionEyebrow: string;
+  servicesSectionTitle: string;
+  workflowEyebrow: string;
+  workflowTitle: string;
+  workflowSteps: CleaningWorkflowStep[];
+  formEyebrow: string;
+  formTitle: string;
+  formIntro: string;
+  closingTitle: string;
+  closingText: string;
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+}
+
+export const CLEANING_PAGE_CONTENT_NL: CleaningPageBriefContent = {
+  eyebrow: 'ATLAS HOLLAND B.V. | SCHOONMAAK',
+  title: 'Professionele schoonmaak voor bedrijven en organisaties',
+  intro:
+    'Atlas Holland verzorgt eenmalige en periodieke schoonmaak voor bedrijven en organisaties. Van kantoren en hotels tot scholen, appartementencomplexen en bouwlocaties: wij stemmen de werkzaamheden af op uw locatie, wensen en planning.',
+  servicesSectionEyebrow: 'ONZE SCHOONMAAKDIENSTEN',
+  servicesSectionTitle: 'Zeven schoonmaakdiensten op maat van uw locatie',
+  workflowEyebrow: 'ZO WERKEN WIJ',
+  workflowTitle: 'Heldere afspraken van aanvraag tot controle',
+  workflowSteps: [
+    {
+      number: '01',
+      title: 'Aanvraag',
+      description: 'Vertel ons welke schoonmaak u nodig heeft.',
+    },
+    {
+      number: '02',
+      title: 'Inventarisatie',
+      description:
+        'We bespreken uw wensen en bekijken de locatie wanneer dat nodig is.',
+    },
+    {
+      number: '03',
+      title: 'Offerte',
+      description:
+        'U ontvangt een offerte met duidelijke afspraken over de werkzaamheden en planning.',
+    },
+    {
+      number: '04',
+      title: 'Uitvoering en controle',
+      description:
+        'We voeren de schoonmaak uit en controleren het resultaat volgens de gemaakte afspraken.',
+    },
+  ],
+  formEyebrow: 'OFFERTE AANVRAGEN',
+  formTitle: 'Vraag vrijblijvend een schoonmaakofferte aan',
+  formIntro:
+    'Vul uw gegevens en wensen in. Wij nemen contact met u op om uw locatie en planning door te nemen.',
+  closingTitle: 'Op zoek naar een schoonmaakpartner?',
+  closingText:
+    'Vertel ons over uw locatie en schoonmaakwensen. Wij bespreken graag de mogelijkheden met u.',
+  primaryCtaLabel: 'Vraag een offerte aan',
+  secondaryCtaLabel: 'Neem contact op',
+};
+
+export const CLEANING_PAGE_CONTENT_EN: CleaningPageBriefContent = {
+  eyebrow: 'ATLAS HOLLAND B.V. | CLEANING',
+  title: 'Professional cleaning for businesses and organisations',
+  intro:
+    'Atlas Holland provides one-off and periodic cleaning for businesses and organisations. From offices and hotels to schools, apartment complexes and construction sites: we tailor the work to your location, wishes and schedule.',
+  servicesSectionEyebrow: 'OUR CLEANING SERVICES',
+  servicesSectionTitle: 'Seven cleaning services tailored to your location',
+  workflowEyebrow: 'HOW WE WORK',
+  workflowTitle: 'Clear agreements from request to inspection',
+  workflowSteps: [
+    {
+      number: '01',
+      title: 'Request',
+      description: 'Tell us which cleaning service you need.',
+    },
+    {
+      number: '02',
+      title: 'Assessment',
+      description:
+        'We discuss your wishes and inspect the location when needed.',
+    },
+    {
+      number: '03',
+      title: 'Quote',
+      description:
+        'You receive a quote with clear agreements on the work and schedule.',
+    },
+    {
+      number: '04',
+      title: 'Execution and inspection',
+      description:
+        'We carry out the cleaning and check the result according to the agreed standards.',
+    },
+  ],
+  formEyebrow: 'REQUEST A QUOTE',
+  formTitle: 'Request a no-obligation cleaning quote',
+  formIntro:
+    'Share your details and cleaning requirements. We will get in touch to discuss your location and schedule.',
+  closingTitle: 'Looking for a cleaning partner?',
+  closingText:
+    'Tell us about your location and cleaning needs. We are happy to discuss the possibilities with you.',
+  primaryCtaLabel: 'Request a quote',
+  secondaryCtaLabel: 'Contact us',
+};
+
 export const DEFAULT_CLEANING_GROUP_NL: {
   key: ServiceGroupKey;
   title: string;
   description: string;
 } = {
   key: 'schoonmaak',
-  title: 'Atlas Holland Cleaning',
+  title: 'Schoonmaak',
   description:
-    'Professionele bouw-, bedrijfs-, glas-, gevel-, zonnepanelen- en evenementenschoonmaak voor aannemers, organisaties en projectlocaties door heel Nederland.',
+    'Eenmalige en periodieke schoonmaak voor kantoren, bouwlocaties, bouwketen, evenementen, hotels, scholen en appartementencomplexen (VvE).',
 };
 
 export const DEFAULT_CLEANING_GROUP_EN: {
@@ -22,516 +136,567 @@ export const DEFAULT_CLEANING_GROUP_EN: {
   description: string;
 } = {
   key: 'schoonmaak',
-  title: 'Atlas Holland Cleaning',
+  title: 'Cleaning',
   description:
-    'Professional construction, office, window, facade, solar panel and event site cleaning for contractors, businesses and project sites across the Netherlands.',
+    'One-off and periodic cleaning for offices, construction sites, site cabins, events, hotels, schools and apartment complexes (VvE).',
 };
 
 export const DEFAULT_HOME_CLEANING_SECTION_NL: HomeCleaningSectionContent = {
   visible: true,
-  eyebrow: 'ATLAS HOLLAND CLEANING',
-  titleLine1: 'Schoon, representatief en',
-  titleLine2: 'opleverklaar op elke locatie.',
+  eyebrow: 'ATLAS HOLLAND B.V. | SCHOONMAAK',
+  titleLine1: 'Professionele schoonmaak',
+  titleLine2: 'voor bedrijven en organisaties',
   subtitle:
-    'Naast verkeersmanagement verzorgt Atlas Holland Cleaning de complete schoonmaak van bouwprojecten, kantoren, glas en gevels, zonnepanelen, bouwketen en evenemententerreinen. Eén aanspreekpunt, VCA-gecertificeerde teams en landelijke inzet.',
+    'Atlas Holland verzorgt eenmalige en periodieke schoonmaak voor bedrijven en organisaties. Van kantoren en hotels tot scholen, appartementencomplexen en bouwlocaties: wij stemmen de werkzaamheden af op uw locatie, wensen en planning.',
   highlights: [
-    'VCA-gecertificeerde vakmensen',
-    'Eenmalig of periodiek onderhoud',
-    'Direct combineerbaar met bouw- en eventlogistiek',
+    'Eenmalige en periodieke schoonmaak',
+    'Afgestemd op uw locatie en planning',
+    'Duidelijke afspraken en controle op resultaat',
   ],
-  primaryCtaLabel: 'Schoonmaakofferte aanvragen',
-  primaryCtaHref: '/offerte-aanvragen?categorie=schoonmaak',
-  secondaryCtaLabel: 'Alle 6 schoonmaakdiensten',
-  secondaryCtaHref: '/diensten#schoonmaak',
+  primaryCtaLabel: 'Vraag een offerte aan',
+  primaryCtaHref: '/schoonmaak#offerte-schoonmaak',
+  secondaryCtaLabel: 'Bekijk de schoonmaakpagina',
+  secondaryCtaHref: '/schoonmaak',
 };
 
 export const DEFAULT_HOME_CLEANING_SECTION_EN: HomeCleaningSectionContent = {
   visible: true,
-  eyebrow: 'ATLAS HOLLAND CLEANING',
-  titleLine1: 'Spotless, presentable and',
-  titleLine2: 'handover-ready on every site.',
+  eyebrow: 'ATLAS HOLLAND B.V. | CLEANING',
+  titleLine1: 'Professional cleaning',
+  titleLine2: 'for businesses and organisations',
   subtitle:
-    'Alongside traffic management, Atlas Holland Cleaning delivers complete commercial and site cleaning: construction handovers, offices, windows & facades, solar panels, site welfare cabins and event venues. One partner, VCA-certified crews and nationwide coverage.',
+    'Atlas Holland provides one-off and periodic cleaning for businesses and organisations. From offices and hotels to schools, apartment complexes and construction sites: we tailor the work to your location, wishes and schedule.',
   highlights: [
-    'VCA-certified cleaning specialists',
-    'One-off or scheduled maintenance',
-    'Seamlessly combined with site & event operations',
+    'One-off and periodic cleaning',
+    'Tailored to your location and schedule',
+    'Clear agreements and quality checks',
   ],
-  primaryCtaLabel: 'Request a cleaning quote',
-  primaryCtaHref: '/en/request-quote?category=cleaning',
-  secondaryCtaLabel: 'All 6 cleaning services',
-  secondaryCtaHref: '/en/services#schoonmaak',
+  primaryCtaLabel: 'Request a quote',
+  primaryCtaHref: '/en/cleaning#offerte-schoonmaak',
+  secondaryCtaLabel: 'Visit the cleaning page',
+  secondaryCtaHref: '/en/cleaning',
 };
 
 export const DEFAULT_CLEANING_SERVICES_NL: CmsServiceItem[] = [
   {
     id: 'srv-12',
-    slug: 'bouw-opleverschoonmaak',
-    slugEn: 'construction-handover-cleaning',
+    slug: 'kantoorschoonmaak',
+    slugEn: 'office-cleaning',
     group: 'schoonmaak',
-    title: 'Bouw- & opleverschoonmaak',
-    shortTitle: 'Bouw- & opleverschoonmaak',
+    title: 'Kantoorschoonmaak',
+    shortTitle: 'Kantoorschoonmaak',
     oneLiner:
-      'Stofvrij, streeploos en direct opleverklaar na nieuwbouw, renovatie of utiliteitsprojecten.',
+      'Een schone en verzorgde werkplek voor uw medewerkers en bezoekers. Wij reinigen kantoren, vergaderruimtes, keukens en sanitaire ruimtes, op tijden die passen bij uw organisatie.',
     heroPromise:
-      'Een vlekkeloze oplevering voor opdrachtgevers en hoofdaannemers: wij verwijderen bouwvuil, cementsluier, kitresten en fijnstof tot in elk detail.',
-    imageUrl: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning specialist maakt nieuw opgeleverde bouwruimte stofvrij en opleverklaar',
+      'Een schone en verzorgde werkplek voor uw medewerkers en bezoekers. Wij reinigen kantoren, vergaderruimtes, keukens en sanitaire ruimtes, op tijden die passen bij uw organisatie.',
+    imageUrl: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+    imageAlt: 'Kantoorschoonmaak voor bedrijven en organisaties door Atlas Holland',
     cardImage: {
-      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-      alt: 'Atlas Holland Cleaning specialist maakt nieuw opgeleverde bouwruimte stofvrij en opleverklaar',
+      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+      alt: 'Kantoorschoonmaak voor bedrijven en organisaties door Atlas Holland',
     },
     heroImage: {
-      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-      alt: 'Atlas Holland Cleaning specialist maakt nieuw opgeleverde bouwruimte stofvrij en opleverklaar',
+      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+      alt: 'Kantoorschoonmaak voor bedrijven en organisaties door Atlas Holland',
     },
     whatWeDoParagraphs: [
-      'Een strakke oplevering vormt het visitekaartje van uw bouwproject. Atlas Holland Cleaning ondersteunt aannemers, projectontwikkelaars en woningcorporaties met zowel tussentijdse bouwschoonmaak als de volledige eindschoonmaak vóór sleuteloverdracht.',
-      'Onze VCA-gecertificeerde teams werken volgens een gestructureerde opleverchecklist met professionele HEPA-bouwstofzuigers, schrobzuigmachines en materiaalveilige reinigingsmiddelen. Zo worden vloeren, kozijnen, glaswerk, sanitair en technische ruimtes zonder schade schoon opgeleverd.',
+      'Een schone en verzorgde werkplek draagt bij aan een prettige werkomgeving voor uw medewerkers en een verzorgde eerste indruk voor bezoekers.',
+      'Wij reinigen kantoren, vergaderruimtes, keukens en sanitaire ruimtes — eenmalig of periodiek, en op tijden die passen bij uw organisatie.',
     ],
     whatWeDoBullets: [
-      'Verwijderen van fijnstof, cementsluier, verf- en stickerresten zonder krassen',
-      'Volledige reiniging van vloeren, kozijnen, beglazing, keukens en sanitair',
-      'VCA-gecertificeerde medewerkers gewend aan strakke bouwplanningen',
-      'Snel opschaalbaar bij strakke opleverdeadlines in heel Nederland',
+      'Reiniging van kantoorruimtes en werkplekken',
+      'Verzorging van vergaderruimtes en ontvangstruimtes',
+      'Schoonmaak van keukens, pantry’s en sanitaire ruimtes',
+      'Planning afgestemd op uw werktijden en organisatie',
     ],
     applications: [
       {
-        title: 'Nieuwbouw & woningbouw',
+        title: 'Kantoren & werkplekken',
         description:
-          'Woningen, appartementencomplexen en algemene ruimtes direct instapklaar voor bewoners.',
-        iconName: 'Building2',
+          'Periodieke of eenmalige schoonmaak van bureaus, vloeren en algemene kantoorruimtes.',
+        iconName: 'Building',
       },
       {
-        title: 'Utiliteitsbouw & retail',
+        title: 'Vergaderruimtes & keukens',
         description:
-          'Kantoorpanden, scholen, zorginstellingen en winkelruimtes streeploos klaar voor inrichting.',
-        iconName: 'HardHat',
+          'Representatieve vergaderkamers, pantry’s en lunchruimtes klaar voor dagelijks gebruik.',
+        iconName: 'Briefcase',
       },
       {
-        title: 'Renovatie & transformatie',
+        title: 'Sanitaire ruimtes',
         description:
-          'Gefaseerde schoonmaak per bouwdeel zodat deelopleveringen zonder vertraging doorgaan.',
-        iconName: 'ClipboardCheck',
+          'Grondige en hygiënische reiniging van toiletten en wasruimtes volgens afspraak.',
+        iconName: 'Sparkles',
       },
     ],
     faqs: [
       {
-        question: 'Kunnen jullie op korte termijn opschalen vóór een opleverdatum?',
+        question: 'Kunnen jullie de schoonmaak afstemmen op onze kantoortijden?',
         answer:
-          'Ja. Wij weten dat bouwplanningen kunnen schuiven. Onze planning kan snel extra VCA-gecertificeerde schoonmaakspecialisten inzetten om uw opleverdeadline te halen.',
+          'Ja. Wij plannen de kantoorschoonmaak op momenten die passen bij uw organisatie, zodat uw medewerkers ongestoord kunnen werken.',
       },
       {
-        question: 'Verwijderen jullie ook cementsluier en beschermfolie van ramen en vloeren?',
+        question: 'Is zowel eenmalige als periodieke kantoorschoonmaak mogelijk?',
         answer:
-          'Zeker. Wij verwijderen veilig beschermfolies, lijm- en kitresten en cementsluier met gespecialiseerde, materiaalveilige middelen en apparatuur.',
+          'Zeker. Wij verzorgen zowel eenmalige reinigingen als periodieke schoonmaak volgens een duidelijk afgesproken schema.',
       },
     ],
     relatedSlugs: [
-      'bouwkeet-schoonmaak',
-      'glasbewassing-gevelreiniging',
-      'kantoorschoonmaak-interieur',
+      'bouw-en-opleveringsschoonmaak',
+      'hotelschoonmaak',
+      'trappenhuis-vve-schoonmaak',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 12,
     seo: {
-      title: 'Bouw- & Opleverschoonmaak | Atlas Holland Cleaning',
+      title: 'Kantoorschoonmaak | Atlas Holland B.V.',
       description:
-        'Professionele bouw- en opleverschoonmaak door VCA-gecertificeerde teams. Stofvrij en opleverklaar voor nieuwbouw, renovatie en utiliteitsbouw.',
+        'Professionele kantoorschoonmaak voor bedrijven en organisaties. Schoonmaak van kantoren, vergaderruimtes, keukens en sanitair op tijden die bij u passen.',
     },
   },
   {
     id: 'srv-13',
-    slug: 'kantoorschoonmaak-interieur',
-    slugEn: 'office-interior-cleaning',
+    slug: 'bouw-en-opleveringsschoonmaak',
+    slugEn: 'construction-handover-cleaning',
     group: 'schoonmaak',
-    title: 'Kantoorschoonmaak & interieuronderhoud',
-    shortTitle: 'Kantoorschoonmaak & interieur',
+    title: 'Bouw- en opleveringsschoonmaak',
+    shortTitle: 'Bouw- en opleveringsschoonmaak',
     oneLiner:
-      'Representatieve werkplekken, sanitair en ontvangstruimtes met vaste schoonmaakteams en duidelijke werkprogramma’s.',
+      'Grondige schoonmaak na nieuwbouw of verbouwing. Wij verwijderen bouwstof en vuil en maken de ruimtes schoon voor oplevering en gebruik.',
     heroPromise:
-      'Een schone, frisse werkomgeving verhoogt werkplezier en maakt direct een verzorgde indruk op klanten en relaties.',
-    imageUrl: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-    imageAlt:
-      'Professionele kantoorschoonmaak en interieuronderhoud in modern bedrijfspand door Atlas Holland Cleaning',
+      'Grondige schoonmaak na nieuwbouw of verbouwing. Wij verwijderen bouwstof en vuil en maken de ruimtes schoon voor oplevering en gebruik.',
+    imageUrl: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+    imageAlt: 'Bouw- en opleveringsschoonmaak na nieuwbouw of verbouwing',
     cardImage: {
-      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-      alt: 'Professionele kantoorschoonmaak en interieuronderhoud in modern bedrijfspand door Atlas Holland Cleaning',
+      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+      alt: 'Bouw- en opleveringsschoonmaak na nieuwbouw of verbouwing',
     },
     heroImage: {
-      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-      alt: 'Professionele kantoorschoonmaak en interieuronderhoud in modern bedrijfspand door Atlas Holland Cleaning',
+      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+      alt: 'Bouw- en opleveringsschoonmaak na nieuwbouw of verbouwing',
     },
     whatWeDoParagraphs: [
-      'Atlas Holland Cleaning verzorgt periodiek en eenmalig interieuronderhoud voor kantoorpanden, bedrijfsverzamelgebouwen, showrooms en logistieke locaties. Wij stemmen frequentie en werktijden volledig af op uw bedrijfsvoering — vroeg in de ochtend, overdag of buiten kantoortijden.',
-      'U werkt met vaste, herkenbare medewerkers en één direct aanspreekpunt. Met heldere logboeken, periodieke kwaliteitsrondes en milieubewuste reinigingsmiddelen garanderen wij een constant hoog hygiëneniveau.',
+      'Na nieuwbouw of een verbouwing blijft er bouwstof en vuil achter in het pand. Atlas Holland verzorgt een grondige bouw- en opleveringsschoonmaak zodat ruimtes schoon zijn voor oplevering en gebruik.',
+      'We stemmen de werkzaamheden en planning vooraf met u af, zodat alles aansluit op uw oplevermoment.',
     ],
     whatWeDoBullets: [
-      'Dagelijks of wekelijks onderhoud van werkplekken, vergaderruimtes, pantry’s en sanitair',
-      'Vaste gezichten op uw locatie en korte lijnen met uw objectleider',
-      'Flexibele inzet buiten kantooruren zodat uw team ongestoord kan werken',
-      'Periodiek vloeronderhoud, dieptereiniging en sanitaire supplies op aanvraag',
+      'Verwijderen van bouwstof en bouwvuil',
+      'Grondige reiniging na nieuwbouw of verbouwing',
+      'Ruimtes schoon opleveren voor direct gebruik',
+      'Uitvoering en controle volgens vooraf gemaakte afspraken',
     ],
     applications: [
       {
-        title: 'Kantoren & hoofdkantoren',
+        title: 'Nieuwbouwprojecten',
         description:
-          'Bureaus, vergaderzalen, entrees en sanitair continu verzorgd volgens vast werkprogramma.',
-        iconName: 'Building',
+          'Grondige opleveringsschoonmaak zodat ruimtes schoon kunnen worden overgedragen.',
+        iconName: 'Building2',
       },
       {
-        title: 'Bedrijfshallen & logistiek',
+        title: 'Verbouwing & renovatie',
         description:
-          'Kantines, kleedruimtes, chauffeursbalies en kantoorvleugels grondig en hygiënisch schoon.',
-        iconName: 'Briefcase',
+          'Verwijderen van bouwstof en vuil na renovatie- of verbouwingswerkzaamheden.',
+        iconName: 'HardHat',
       },
       {
-        title: 'Showrooms & praktijkruimtes',
+        title: 'Bedrijfspanden & utiliteit',
         description:
-          'Representatieve uitstraling met oog voor glaswanden, vloeren en bezoekersruimtes.',
-        iconName: 'Sparkles',
+          'Schoonmaken van bedrijfsruimtes, vloeren en sanitair vóór ingebruikname.',
+        iconName: 'ClipboardCheck',
       },
     ],
     faqs: [
       {
-        question: 'Kunnen jullie buiten onze openingstijden schoonmaken?',
+        question: 'Wanneer kunnen jullie starten met de opleveringsschoonmaak?',
         answer:
-          'Ja. Wij plannen onze teams in op de momenten die voor uw organisatie het beste passen — vroeg in de ochtend, in de avond of in het weekend.',
+          'Wij stemmen de startdatum en planning in overleg met u af op het moment dat de bouwwerkzaamheden zijn afgerond.',
       },
       {
-        question: 'Krijgen wij een vast schoonmaakteam op locatie?',
+        question: 'Kunnen jullie eerst de locatie bekijken voor een offerte?',
         answer:
-          'Absoluut. Wij werken zoveel mogelijk met vaste medewerkers en een vaste contactpersoon die uw pand en wensen door en door kennen.',
+          'Ja. Na uw aanvraag bespreken we uw wensen en bekijken we de locatie wanneer dat nodig is, waarna u een duidelijke offerte ontvangt.',
       },
     ],
     relatedSlugs: [
-      'glasbewassing-gevelreiniging',
-      'bouw-opleverschoonmaak',
-      'zonnepanelen-reiniging',
+      'bouwketen-en-sanitair',
+      'kantoorschoonmaak',
+      'trappenhuis-vve-schoonmaak',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 13,
     seo: {
-      title: 'Kantoorschoonmaak & Interieuronderhoud | Atlas Holland Cleaning',
+      title: 'Bouw- en opleveringsschoonmaak | Atlas Holland B.V.',
       description:
-        'Betrouwbare kantoorschoonmaak en periodiek interieuronderhoud met vaste teams, heldere kwaliteitsafspraken en flexibele werktijden.',
+        'Grondige bouw- en opleveringsschoonmaak na nieuwbouw of verbouwing. Wij verwijderen bouwstof en vuil en maken ruimtes schoon voor oplevering en gebruik.',
     },
   },
   {
     id: 'srv-14',
-    slug: 'glasbewassing-gevelreiniging',
-    slugEn: 'window-facade-cleaning',
+    slug: 'bouwketen-en-sanitair',
+    slugEn: 'site-cabins-sanitary',
     group: 'schoonmaak',
-    title: 'Glasbewassing & gevelreiniging',
-    shortTitle: 'Glasbewassing & gevelreiniging',
+    title: 'Bouwketen en sanitair',
+    shortTitle: 'Bouwketen en sanitair',
     oneLiner:
-      'Streeploze telewash-glasbewassing en veilige gevelreiniging voor kantoren, bedrijfspanden en hoogbouw.',
+      'Schoonmaak van bouwketen, tijdelijke kantoren, kantines en sanitaire voorzieningen. Eenmalig of periodiek, afgestemd op uw bouwproject.',
     heroPromise:
-      'Heldere ramen en een verzorgde gevel zijn het eerste wat bezoekers zien. Wij reinigen veilig en streeploos op elke hoogte.',
-    imageUrl: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-    imageAlt:
-      'Specialist van Atlas Holland Cleaning wast glazen gevel van bedrijfspand met osmose telewash systeem',
+      'Schoonmaak van bouwketen, tijdelijke kantoren, kantines en sanitaire voorzieningen. Eenmalig of periodiek, afgestemd op uw bouwproject.',
+    imageUrl: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+    imageAlt: 'Schoonmaak van bouwketen, tijdelijke kantoren en sanitair op bouwlocatie',
     cardImage: {
-      url: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-      alt: 'Specialist van Atlas Holland Cleaning wast glazen gevel van bedrijfspand met osmose telewash systeem',
+      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+      alt: 'Schoonmaak van bouwketen, tijdelijke kantoren en sanitair op bouwlocatie',
     },
     heroImage: {
-      url: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-      alt: 'Specialist van Atlas Holland Cleaning wast glazen gevel van bedrijfspand met osmose telewash systeem',
+      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+      alt: 'Schoonmaak van bouwketen, tijdelijke kantoren en sanitair op bouwlocatie',
     },
     whatWeDoParagraphs: [
-      'Weersinvloeden, verkeersaanslag en groene alg tasten niet alleen de uitstraling van uw pand aan, maar ook de levensduur van kozijnen en gevelbeplating. Atlas Holland Cleaning verzorgt periodieke en eenmalige glasbewassing en gevelreiniging door heel Nederland.',
-      'Met gedemineraliseerd osmosewater (telewash), traditionele bewassing en gecertificeerde hoogwerkerinzet reinigen wij zowel glaswerk, kozijnen als damwand- en gevelpanelen zonder strepen of schadelijke chemie. Waar nodig combineren wij dit direct met eigen verkeersafzettingen voor veilig werken langs de openbare weg.',
+      'Op een bouwlocatie worden bouwketen, tijdelijke kantoren, kantines en sanitaire voorzieningen intensief gebruikt. Atlas Holland houdt deze ruimtes schoon en verzorgd.',
+      'De schoonmaak kan eenmalig of periodiek worden ingepland en wordt volledig afgestemd op het verloop van uw bouwproject.',
     ],
     whatWeDoBullets: [
-      'Streeploze glasbewassing met puur osmosewater tot grote hoogtes',
-      'Reiniging van kozijnen, gevelbeplating, reclameborden en boeidelen',
-      'Veilige inzet met VCA-gecertificeerde hoogwerker- en telescoopspecialisten',
-      'Direct te combineren met eigen verkeersafzettingen langs drukke straten',
+      'Schoonmaak van bouwketen en tijdelijke kantoren',
+      'Reiniging van kantines en schaftruimtes',
+      'Hygiënische reiniging van sanitaire voorzieningen',
+      'Eenmalig of periodiek afgestemd op uw bouwproject',
     ],
     applications: [
       {
-        title: 'Kantoor- & glaspanden',
+        title: 'Bouwketen & schaftunits',
         description:
-          'Periodieke bewassing van binnen- en buitenglas inclusief kozijnwerk en entreepartijen.',
-        iconName: 'Building2',
+          'Verzorgde schaft- en pauzeruimtes voor iedereen op de bouwlocatie.',
+        iconName: 'HardHat',
       },
       {
-        title: 'Bedrijfshallen & gevelbeplating',
+        title: 'Tijdelijke kantoren',
         description:
-          'Verwijderen van atmosferische vervuiling en groene aanslag op sandwichpanelen en aluminium gevels.',
+          'Schone uitvoerings- en vergaderunits voor overleg op de projectlocatie.',
+        iconName: 'ClipboardCheck',
+      },
+      {
+        title: 'Sanitaire voorzieningen',
+        description:
+          'Periodieke of eenmalige reiniging van toiletten en wasvoorzieningen.',
         iconName: 'Droplets',
-      },
-      {
-        title: 'Binnenstedelijke locaties',
-        description:
-          'Veilige uitvoering met hoogwerker én afzetting voor voetgangers en verkeer via één partij.',
-        iconName: 'ShieldCheck',
       },
     ],
     faqs: [
       {
-        question: 'Waarom gebruikt Atlas Holland Cleaning osmosewater (telewash)?',
+        question: 'Hoe vaak kunnen bouwketen en sanitair worden schoongemaakt?',
         answer:
-          'Gedemineraliseerd osmosewater bevat geen kalk of mineralen. Hierdoor droogt het glas volledig streeploos op, hecht nieuw vuil minder snel en zijn er geen chemische schoonmaakmiddelen nodig.',
-      },
-      {
-        question: 'Kunnen jullie ook verkeersmaatregelen regelen als een hoogwerker op de rijbaan staat?',
-        answer:
-          'Ja, dat is precies de kracht van Atlas Holland. Wij verzorgen indien nodig direct de afzetting en verkeersbegeleiding vanuit onze eigen verkeersdivisie.',
+          'Dat bepalen we samen op basis van de bezetting en duur van uw project — van eenmalige schoonmaak tot een vaste wekelijkse of meerdaagse frequentie.',
       },
     ],
     relatedSlugs: [
-      'zonnepanelen-reiniging',
-      'kantoorschoonmaak-interieur',
-      'bouw-opleverschoonmaak',
+      'bouw-en-opleveringsschoonmaak',
+      'kantoorschoonmaak',
+      'evenementenschoonmaak',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 14,
     seo: {
-      title: 'Glasbewassing & Gevelreiniging | Atlas Holland Cleaning',
+      title: 'Bouwketen en sanitair schoonmaak | Atlas Holland B.V.',
       description:
-        'Professionele glasbewassing met osmose telewash en veilige gevelreiniging voor bedrijfspanden, kantoren en nieuwbouwprojecten.',
+        'Schoonmaak van bouwketen, tijdelijke kantoren, kantines en sanitaire voorzieningen. Eenmalig of periodiek, afgestemd op uw bouwproject.',
     },
   },
   {
     id: 'srv-15',
-    slug: 'zonnepanelen-reiniging',
-    slugEn: 'solar-panel-cleaning',
+    slug: 'evenementenschoonmaak',
+    slugEn: 'event-cleaning',
     group: 'schoonmaak',
-    title: 'Zonnepanelen reiniging',
-    shortTitle: 'Zonnepanelen reiniging',
+    title: 'Evenementenschoonmaak',
+    shortTitle: 'Evenementenschoonmaak',
     oneLiner:
-      'Veilige, krasvrije reiniging met puur osmosewater voor maximaal energierendement op bedrijfsdaken.',
+      'Schoonmaak vóór, tijdens en na evenementen. Wij verzorgen de reiniging van het terrein, de gebruikte ruimtes en sanitaire voorzieningen volgens de afgesproken planning.',
     heroPromise:
-      'Vogelpoep, fijnstof en mos verlagen het rendement van uw PV-installatie. Wij reinigen veilig en krasvrij voor optimale opbrengst.',
-    imageUrl: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-    imageAlt:
-      'Specialist van Atlas Holland Cleaning reinigt commerciële zonnepanelen op een bedrijfsdak met zachte osmoseborstel',
+      'Schoonmaak vóór, tijdens en na evenementen. Wij verzorgen de reiniging van het terrein, de gebruikte ruimtes en sanitaire voorzieningen volgens de afgesproken planning.',
+    imageUrl: '/assets/images/cleaning_event_site_1798447835289.jpg',
+    imageAlt: 'Evenementenschoonmaak van terrein, ruimtes en sanitair',
     cardImage: {
-      url: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-      alt: 'Specialist van Atlas Holland Cleaning reinigt commerciële zonnepanelen op een bedrijfsdak met zachte osmoseborstel',
+      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
+      alt: 'Evenementenschoonmaak van terrein, ruimtes en sanitair',
     },
     heroImage: {
-      url: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-      alt: 'Specialist van Atlas Holland Cleaning reinigt commerciële zonnepanelen op een bedrijfsdak met zachte osmoseborstel',
+      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
+      alt: 'Evenementenschoonmaak van terrein, ruimtes en sanitair',
     },
     whatWeDoParagraphs: [
-      'Op platte en licht hellende bedrijfsdaken spoelt regenwater hardnekkig vuil zoals vogeluitwerpselen, stuifmeel, roet en algen langs de randen niet weg. Dit kan het rendement van zonnepanelen aanzienlijk drukken en op termijn hotspots veroorzaken.',
-      'Atlas Holland Cleaning reinigt commerciële zonnepanelen met 100% kalkvrij osmosewater en speciaal ontwikkelde zachte borstels — volledig zonder schurende middelen of hoge druk. Zo behoudt de anti-reflectiecoating zijn fabrieksgarantie en presteert uw dakinstallatie weer maximaal.',
+      'Atlas Holland verzorgt schoonmaak vóór, tijdens en na evenementen. Wij reinigen het terrein, de gebruikte ruimtes en de sanitaire voorzieningen volgens de vooraf afgesproken planning.',
+      'Voorafgaand aan het evenement bespreken we uw locatie, tijdschema en gewenste werkzaamheden zodat alles helder is vastgelegd.',
     ],
     whatWeDoBullets: [
-      '100% krasvrije reiniging met gedemineraliseerd osmosewater zonder chemie',
-      'Behoud van fabrieksgarantie en bescherming van de anti-reflectiecoating',
-      'Veilig werken op hoogte met valbeveiliging en VCA-gecertificeerde teams',
-      'Geschikt voor grote bedrijfsdaken, distributiecentra, agrarische loodsen en VvE’s',
+      'Schoonmaak vóór aanvang, tijdens en na afloop van het evenement',
+      'Reiniging van het evenemententerrein',
+      'Schoonmaak van gebruikte binnen- en buitenruimtes',
+      'Verzorging van sanitaire voorzieningen volgens planning',
     ],
     applications: [
       {
-        title: 'Bedrijfspanden & distributiecentra',
+        title: 'Terrein & buitenlocaties',
         description:
-          'Efficiënte periodieke reiniging van honderden tot duizenden panelen op platte bedrijfsdaken.',
-        iconName: 'Sun',
+          'Reiniging van het terrein vóór, tijdens en na afloop van het evenement.',
+        iconName: 'Music',
       },
       {
-        title: 'Agrarische & industriële daken',
+        title: 'Gebruikte ruimtes',
         description:
-          'Verwijderen van hardnekkige stof-, ammoniak- en algafzetting voor structureel hoger rendement.',
-        iconName: 'Zap',
+          'Schoonmaak van zalen, tenten, ontvangstruimtes en ondersteunende ruimtes.',
+        iconName: 'Users',
       },
       {
-        title: 'Onderhoudscontracten',
+        title: 'Sanitaire voorzieningen',
         description:
-          'Jaarlijkse of halfjaarlijkse voorjaarsreiniging gepland vóór de piekmaanden in zonopbrengst.',
-        iconName: 'CalendarCheck',
+          'Verzorging en reiniging van toiletvoorzieningen gedurende het programma.',
+        iconName: 'Sparkles',
       },
     ],
     faqs: [
       {
-        question: 'Hoe vaak moeten commerciële zonnepanelen gereinigd worden?',
+        question: 'Kunnen jullie zowel tijdens als na afloop van een evenement schoonmaken?',
         answer:
-          'Voor bedrijfsdaken met een lage hellingshoek adviseren wij doorgaans één keer per jaar reinigen, bij voorkeur in het voorjaar. Bij locaties nabij snelwegen, industrie of agrarische gebieden kan tweemaal per jaar lonen.',
-      },
-      {
-        question: 'Is reinigen met osmosewater veilig voor de coating en bekabeling?',
-        answer:
-          'Ja. Wij gebruiken nooit hogedrukreinigers of agressieve zeep, maar uitsluitend lage druk met zacht borstelwerk en puur osmosewater conform de richtlijnen van paneelfabrikanten.',
+          'Ja. Wij verzorgen de schoonmaak vóór, tijdens en na evenementen volgens de planning die we vooraf met u afspreken.',
       },
     ],
     relatedSlugs: [
-      'glasbewassing-gevelreiniging',
-      'kantoorschoonmaak-interieur',
-      'bouw-opleverschoonmaak',
+      'bouwketen-en-sanitair',
+      'kantoorschoonmaak',
+      'hotelschoonmaak',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 15,
     seo: {
-      title: 'Zonnepanelen Reiniging voor Bedrijven | Atlas Holland Cleaning',
+      title: 'Evenementenschoonmaak | Atlas Holland B.V.',
       description:
-        'Professionele en krasvrije zonnepanelen reiniging met puur osmosewater voor bedrijfsdaken en PV-installaties. Verhoog uw energierendement veilig.',
+        'Schoonmaak vóór, tijdens en na evenementen. Reiniging van het terrein, de gebruikte ruimtes en sanitaire voorzieningen volgens de afgesproken planning.',
     },
   },
   {
     id: 'srv-16',
-    slug: 'evenementen-terreinschoonmaak',
-    slugEn: 'event-site-cleanup',
+    slug: 'hotelschoonmaak',
+    slugEn: 'hotel-cleaning',
     group: 'schoonmaak',
-    title: 'Evenementen- & terreinschoonmaak',
-    shortTitle: 'Evenementenschoonmaak',
+    title: 'Hotelschoonmaak',
+    shortTitle: 'Hotelschoonmaak',
     oneLiner:
-      'Snelle, georganiseerde schoonmaak vóór, tijdens en direct na festivals, concerten en publieksevenementen.',
+      'Schoonmaak van hotelkamers, badkamers en algemene ruimtes, zoals de receptie, gangen en liften. De werkzaamheden stemmen we af op de bezetting en de wensen van het hotel.',
     heroPromise:
-      'Van een representatief festivalterrein tijdens bezoekerspieken tot een bezemschoon parkeer- en evenemententerrein na afloop.',
-    imageUrl: '/assets/images/cleaning_event_site_1798447835289.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning team maakt festival- en evenemententerrein schoon en bezemschoon na afloop',
+      'Schoonmaak van hotelkamers, badkamers en algemene ruimtes, zoals de receptie, gangen en liften. De werkzaamheden stemmen we af op de bezetting en de wensen van het hotel.',
+    imageUrl: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+    imageAlt: 'Hotelschoonmaak van hotelkamers, badkamers, receptie, gangen en liften',
     cardImage: {
-      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
-      alt: 'Atlas Holland Cleaning team maakt festival- en evenemententerrein schoon en bezemschoon na afloop',
+      url: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+      alt: 'Hotelschoonmaak van hotelkamers, badkamers, receptie, gangen en liften',
     },
     heroImage: {
-      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
-      alt: 'Atlas Holland Cleaning team maakt festival- en evenemententerrein schoon en bezemschoon na afloop',
+      url: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+      alt: 'Hotelschoonmaak van hotelkamers, badkamers, receptie, gangen en liften',
     },
     whatWeDoParagraphs: [
-      'Een schoon evenemententerrein draagt direct bij aan de bezoekersbeleving én aan het naleven van gemeentelijke vergunningseisen. Atlas Holland Cleaning levert daadkrachtige schoonmaakploegen voor festivals, sportevenementen, beurzen, concerten en bedrijfsfeesten.',
-      'Wij zorgen tijdens het evenement voor zichtbare reiniging van publiekszones, backstage-ruimtes en looproutes, en draaien direct na sluitingstijd een gecoördineerde eindschoonmaak zodat terrein en omliggende straten op tijd bezemschoon worden opgeleverd. Extra sterk: direct te bundelen met onze evenementen-verkeersregelaars en parkeerbegeleiding.',
+      'Atlas Holland verzorgt de schoonmaak van hotelkamers, badkamers en algemene ruimtes, zoals de receptie, gangen en liften.',
+      'We stemmen de werkzaamheden en tijden nauwkeurig af op de bezetting en de specifieke wensen van uw hotel.',
     ],
     whatWeDoBullets: [
-      'Inzet vóór, tijdens (live-cleaning) en direct na afloop van uw evenement',
-      'Zwerfafvalverwijdering, afvalscheiding en reinigen van backstage & VIP-zones',
-      'Nacht- en weekendploegen voor strakke gemeentelijke oplevertijden',
-      'Naadloos te combineren met Atlas Holland evenementen-verkeersmanagement',
+      'Schoonmaak van hotelkamers en badkamers',
+      'Reiniging van receptie, lobby en ontvangstruimtes',
+      'Verzorging van gangen, liften en overige algemene ruimtes',
+      'Planning afgestemd op bezetting en wensen van het hotel',
     ],
     applications: [
       {
-        title: 'Festivals & openluchtconcerten',
+        title: 'Hotelkamers & badkamers',
         description:
-          'Prikploegen, afvalstations en nachtelijke eindschoonmaak voor grote bezoekersaantallen.',
-        iconName: 'Music',
+          'Grondige reiniging van kamers en badkamers volgens het afgesproken werkschema.',
+        iconName: 'Sparkles',
       },
       {
-        title: 'Sport- & stadsevenementen',
+        title: 'Receptie & algemene ruimtes',
         description:
-          'Start-finishzones, publiekspleinen en aanlooproutes snel weer schoon voor de omgeving.',
-        iconName: 'Trophy',
+          'Een verzorgde ontvangst in de lobby, receptie en gemeenschappelijke ruimtes.',
+        iconName: 'Building2',
       },
       {
-        title: 'Beurzen & bedrijfsfestivals',
+        title: 'Gangen & liften',
         description:
-          'Verzorgde beursvloeren, ontvangstruimtes en nette afbouw zonder zorgen voor uw organisatie.',
-        iconName: 'Users',
+          'Periodieke schoonmaak van verkeersruimtes, gangen en liften afgestemd op de bezetting.',
+        iconName: 'Layers',
       },
     ],
     faqs: [
       {
-        question: 'Kunnen wij verkeersregelaars én terreinschoonmaak via één offerte regelen?',
+        question: 'Hoe stemmen jullie de schoonmaak af op de hotelbezetting?',
         answer:
-          'Ja! U kunt beide diensten direct samen selecteren in ons offerteformulier. Eén projectcoördinator stemt planning, briefings en oplevering voor uw hele terrein af.',
-      },
-      {
-        question: 'Werken jullie ook ’s nachts direct na sluiting van een festival?',
-        answer:
-          'Zeker. Onze ploegen starten direct zodra het publiek vertrekt zodat terreinen, parkeerplaatsen en toegangswegen vóór de gemeentelijke deadline weer schoon zijn.',
+          'We maken duidelijke afspraken over de planning en schalen de inzet in overleg af op de bezetting en de wensen van het hotel.',
       },
     ],
-    relatedSlugs: ['evenementen', 'parkeerbegeleiding', 'bouwkeet-schoonmaak'],
+    relatedSlugs: [
+      'kantoorschoonmaak',
+      'trappenhuis-vve-schoonmaak',
+      'schoolschoonmaak',
+    ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 16,
     seo: {
-      title: 'Evenementen- & Terreinschoonmaak | Atlas Holland Cleaning',
+      title: 'Hotelschoonmaak | Atlas Holland B.V.',
       description:
-        'Professionele schoonmaak vóór, tijdens en na festivals, sportevenementen en beurzen. Direct combineerbaar met verkeersregelaars en parkeerbegeleiding.',
+        'Schoonmaak van hotelkamers, badkamers en algemene ruimtes zoals de receptie, gangen en liften. Afgestemd op de bezetting en wensen van het hotel.',
     },
   },
   {
     id: 'srv-17',
-    slug: 'bouwkeet-schoonmaak',
-    slugEn: 'site-cabin-cleaning',
+    slug: 'schoolschoonmaak',
+    slugEn: 'school-cleaning',
     group: 'schoonmaak',
-    title: 'Bouwkeet- & schaftkeetschoonmaak',
-    shortTitle: 'Bouwkeet- & schaftkeetschoonmaak',
+    title: 'Schoolschoonmaak',
+    shortTitle: 'Schoolschoonmaak',
     oneLiner:
-      'Hygiënische en frisse bouwketen, schaftunits, directieketen en bouwplaats-sanitair voor een gezonde werkplek.',
+      'Schoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers. Wij plannen de werkzaamheden in overleg, passend bij de schooltijden en het gebruik van het gebouw.',
     heroPromise:
-      'Een schone bouwkeet en fris sanitair zijn essentieel voor het werkplezier en de arbo-hygiëne van elk bouwteam.',
-    imageUrl: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning medewerker reinigt moderne bouwkeet en schaftunit grondig en hygiënisch',
+      'Schoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers. Wij plannen de werkzaamheden in overleg, passend bij de schooltijden en het gebruik van het gebouw.',
+    imageUrl: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+    imageAlt: 'Schoolschoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers',
     cardImage: {
-      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-      alt: 'Atlas Holland Cleaning medewerker reinigt moderne bouwkeet en schaftunit grondig en hygiënisch',
+      url: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+      alt: 'Schoolschoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers',
     },
     heroImage: {
-      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-      alt: 'Atlas Holland Cleaning medewerker reinigt moderne bouwkeet en schaftunit grondig en hygiënisch',
+      url: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+      alt: 'Schoolschoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers',
     },
     whatWeDoParagraphs: [
-      'Op een drukke bouw- of infralocatie lopen dagelijks tientallen vakmensen met werkschoenen in en uit. Zonder structurele reiniging raken schaftketen, vergaderunits en toiletwagens snel vervuild. Atlas Holland Cleaning houdt uw volledige bouwplaatsvoorzieningen hygiënisch en representatief.',
-      'Onze VCA-gecertificeerde schoonmakers zijn vertrouwd met bouwplaatsregels en werken snel, grondig en veilig tussen de schafttijden door. Ideaal voor langlopende infra- en bouwprojecten, en direct te combineren met onze bouwportiers en verkeersregelaars.',
+      'In een schoolgebouw is een schone en frisse omgeving belangrijk voor leerlingen en medewerkers. Atlas Holland verzorgt de schoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers.',
+      'Wij plannen de werkzaamheden altijd in overleg, passend bij de schooltijden en het dagelijkse gebruik van het gebouw.',
     ],
     whatWeDoBullets: [
-      'Periodieke reiniging (1× tot 5× per week) van schaftketen, directieketen en kleedunits',
-      'Grondige desinfectie van sanitairunits, toiletten, wasbakken en keukenblokken',
-      'VCA-gecertificeerde medewerkers die bekend zijn met bouwplaatsveiligheid',
-      'Aanvullen van toiletpapier, handzeep en papierhanddoeken op verzoek mogelijk',
+      'Reiniging van klaslokalen en lesruimtes',
+      'Schoonmaak van gangen, entrees en algemene ruimtes',
+      'Hygiënische reiniging van sanitaire ruimtes en personeelskamers',
+      'Planning in overleg, passend bij schooltijden en gebouwgebruik',
     ],
     applications: [
       {
-        title: 'Bouw- & infraprojecten',
+        title: 'Klaslokalen',
         description:
-          'Wekelijkse of meermalige keetschoonmaak voor hoofdaannemers en civiele projectteams.',
-        iconName: 'HardHat',
+          'Regelmatige schoonmaak van leslokalen, meubilair en vloeren buiten lesuren.',
+        iconName: 'GraduationCap',
       },
       {
-        title: 'Directie- & vergaderketen',
+        title: 'Gangen & sanitair',
         description:
-          'Representatieve ruimtes voor bouwvergaderingen met opdrachtgevers en gemeenten.',
-        iconName: 'ClipboardCheck',
+          'Grondige reiniging van intensief gebruikte gangen en sanitaire voorzieningen.',
+        iconName: 'Droplets',
       },
       {
-        title: 'Sanitair- & schaftunits',
+        title: 'Personeelskamers',
         description:
-          'Hygiënische toiletten, douches en schafttafels volgens geldende arbo-normen.',
-        iconName: 'ShieldCheck',
+          'Schone docentenkamers, kantoren en vergaderruimtes voor het schoolteam.',
+        iconName: 'Building',
       },
     ],
     faqs: [
       {
-        question: 'Hoe vaak wordt een bouwkeet gemiddeld schoongemaakt?',
+        question: 'Wanneer vindt de schoolschoonmaak plaats?',
         answer:
-          'Afhankelijk van de bezetting op de bouwplaats reinigen wij meestal 2 tot 3 keer per week, of dagelijks bij grotere projecten met intensief sanitairgebruik.',
-      },
-      {
-        question: 'Hebben jullie schoonmakers een VCA-certificaat voor toegang tot de bouwplaats?',
-        answer:
-          'Ja. Onze medewerkers beschikken over VCA en de juiste PBM’s zodat zij veilig en conform bouwplaatsvoorschriften kunnen werken.',
+          'Wij plannen de werkzaamheden in overleg met de school, zodat deze goed aansluiten op de schooltijden en het gebruik van het gebouw.',
       },
     ],
     relatedSlugs: [
-      'bouw-opleverschoonmaak',
-      'bouwportier',
-      'projectcoordinatie',
+      'kantoorschoonmaak',
+      'hotelschoonmaak',
+      'trappenhuis-vve-schoonmaak',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 17,
     seo: {
-      title: 'Bouwkeet- & Schaftkeetschoonmaak | Atlas Holland Cleaning',
+      title: 'Schoolschoonmaak | Atlas Holland B.V.',
       description:
-        'Professionele schoonmaak van bouwketen, schaftunits, directieketen en bouwplaats-sanitair door VCA-gecertificeerde teams in heel Nederland.',
+        'Schoonmaak van klaslokalen, gangen, sanitaire ruimtes en personeelskamers. Gepland in overleg, passend bij schooltijden en het gebruik van het gebouw.',
+    },
+  },
+  {
+    id: 'srv-18',
+    slug: 'trappenhuis-vve-schoonmaak',
+    slugEn: 'stairwell-vve-cleaning',
+    group: 'schoonmaak',
+    title: 'Trappenhuis- en VvE-schoonmaak',
+    shortTitle: 'Trappenhuis- en VvE-schoonmaak',
+    oneLiner:
+      'Schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen, zoals entrees, trappenhuizen, liften en gangen. Op basis van een afgesproken schoonmaakschema.',
+    heroPromise:
+      'Schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen, zoals entrees, trappenhuizen, liften en gangen. Op basis van een afgesproken schoonmaakschema.',
+    imageUrl: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+    imageAlt: 'Trappenhuis- en VvE-schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen',
+    cardImage: {
+      url: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+      alt: 'Trappenhuis- en VvE-schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen',
+    },
+    heroImage: {
+      url: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+      alt: 'Trappenhuis- en VvE-schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen',
+    },
+    whatWeDoParagraphs: [
+      'Een verzorgde entree en schone gemeenschappelijke ruimtes zijn belangrijk voor bewoners en bezoekers van een appartementencomplex. Atlas Holland verzorgt trappenhuis- en VvE-schoonmaak voor gemeenschappelijke ruimtes.',
+      'Wij reinigen entrees, trappenhuizen, liften en gangen op basis van een vooraf afgesproken schoonmaakschema. Schoonmaak binnen individuele woningen valt hier niet onder.',
+    ],
+    whatWeDoBullets: [
+      'Schoonmaak van entrees en centrale hallen',
+      'Reiniging van trappenhuizen en leuningen',
+      'Verzorging van liften en gemeenschappelijke gangen',
+      'Uitvoering volgens een vast, afgesproken schoonmaakschema',
+    ],
+    applications: [
+      {
+        title: 'Entrees & hallen',
+        description:
+          'Een schone en representatieve hoofdentree voor bewoners en bezoekers.',
+        iconName: 'Building2',
+      },
+      {
+        title: 'Trappenhuizen & gangen',
+        description:
+          'Periodieke reiniging van trappen, bordessen, leuningen en galerijen.',
+        iconName: 'Layers',
+      },
+      {
+        title: 'Liften & gemeenschappelijke ruimtes',
+        description:
+          'Verzorgde liftcabines, deuren en algemene verkeersruimtes volgens schema.',
+        iconName: 'Sparkles',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Welke ruimtes vallen onder VvE-schoonmaak?',
+        answer:
+          'VvE-schoonmaak betreft uitsluitend de gemeenschappelijke ruimtes van het appartementencomplex, zoals entrees, trappenhuizen, liften en gangen — niet binnen individuele woningen.',
+      },
+    ],
+    relatedSlugs: [
+      'kantoorschoonmaak',
+      'bouw-en-opleveringsschoonmaak',
+      'schoolschoonmaak',
+    ],
+    featuredOnHome: false,
+    status: 'published',
+    statusEn: 'published',
+    displayOrder: 18,
+    seo: {
+      title: 'Trappenhuis- en VvE-schoonmaak | Atlas Holland B.V.',
+      description:
+        'Schoonmaak van gemeenschappelijke ruimtes in appartementencomplexen, zoals entrees, trappenhuizen, liften en gangen, volgens een afgesproken schoonmaakschema.',
     },
   },
 ];
@@ -539,553 +704,617 @@ export const DEFAULT_CLEANING_SERVICES_NL: CmsServiceItem[] = [
 export const DEFAULT_CLEANING_SERVICES_EN: CmsServiceItem[] = [
   {
     id: 'srv-12',
-    slug: 'construction-handover-cleaning',
-    slugEn: 'construction-handover-cleaning',
+    slug: 'office-cleaning',
+    slugEn: 'office-cleaning',
     group: 'schoonmaak',
-    title: 'Construction & Handover Cleaning',
-    shortTitle: 'Construction & handover',
+    title: 'Office cleaning',
+    shortTitle: 'Office cleaning',
     oneLiner:
-      'Dust-free, streak-free and handover-ready cleaning after new-build, renovation or commercial construction projects.',
+      'A clean and well-kept workplace for your employees and visitors. We clean offices, meeting rooms, kitchens and sanitary facilities at times that suit your organisation.',
     heroPromise:
-      'A spotless final handover for clients and main contractors: we remove fine dust, cement haze, adhesives and site residue down to every detail.',
-    imageUrl: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning specialist preparing a newly built commercial space for handover',
+      'A clean and well-kept workplace for your employees and visitors. We clean offices, meeting rooms, kitchens and sanitary facilities at times that suit your organisation.',
+    imageUrl: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+    imageAlt: 'Professional office cleaning for businesses and organisations by Atlas Holland',
     cardImage: {
-      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-      alt: 'Atlas Holland Cleaning specialist preparing a newly built commercial space for handover',
+      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+      alt: 'Professional office cleaning for businesses and organisations by Atlas Holland',
     },
     heroImage: {
-      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-      alt: 'Atlas Holland Cleaning specialist preparing a newly built commercial space for handover',
+      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
+      alt: 'Professional office cleaning for businesses and organisations by Atlas Holland',
     },
     whatWeDoParagraphs: [
-      'A crisp handover is the signature of every successful construction project. Atlas Holland Cleaning supports contractors, property developers and housing associations with both interim site cleaning and full final handover cleaning before key delivery.',
-      'Our VCA-certified crews follow a structured handover checklist using industrial HEPA extraction, scrubber-dryers and material-safe detergents. Floors, frames, glazing, sanitary rooms and utility areas are delivered spotless without surface damage.',
+      'A clean and well-kept workplace creates a pleasant working environment for your team and a welcoming first impression for visitors.',
+      'We clean offices, meeting rooms, kitchens and sanitary facilities — one-off or periodically, scheduled at times that fit your organisation.',
     ],
     whatWeDoBullets: [
-      'Scratch-free removal of fine dust, cement haze, paint specks and protective films',
-      'Full detailing of floors, window frames, glazing, kitchens and sanitary facilities',
-      'VCA-certified specialists experienced with tight construction schedules',
-      'Rapidly scalable nationwide to meet strict handover deadlines',
+      'Cleaning of offices and workstations',
+      'Care for meeting rooms and reception areas',
+      'Cleaning of kitchens, pantries and sanitary facilities',
+      'Scheduled at times that suit your organisation',
     ],
     applications: [
       {
-        title: 'New-build & residential projects',
+        title: 'Offices & workstations',
         description:
-          'Homes, apartment blocks and common areas delivered move-in ready for residents.',
-        iconName: 'Building2',
+          'Periodic or one-off cleaning of desks, floors and general office areas.',
+        iconName: 'Building',
       },
       {
-        title: 'Commercial & retail fit-outs',
+        title: 'Meeting rooms & kitchens',
         description:
-          'Offices, schools, healthcare buildings and retail units spotless and ready for furnishing.',
-        iconName: 'HardHat',
+          'Presentable meeting rooms, pantries and break areas ready for daily use.',
+        iconName: 'Briefcase',
       },
       {
-        title: 'Renovation & phased delivery',
+        title: 'Sanitary facilities',
         description:
-          'Phased cleaning per zone so partial handovers proceed right on schedule.',
-        iconName: 'ClipboardCheck',
+          'Thorough and hygienic cleaning of restrooms and washrooms as agreed.',
+        iconName: 'Sparkles',
       },
     ],
     faqs: [
       {
-        question: 'Can you scale up on short notice before a handover date?',
+        question: 'Can cleaning be scheduled around our office hours?',
         answer:
-          'Yes. We understand construction schedules shift. Our dispatch team can rapidly deploy additional VCA-certified cleaning specialists to protect your handover deadline.',
+          'Yes. We schedule office cleaning at times that suit your organisation so your employees can work undisturbed.',
       },
       {
-        question: 'Do you remove cement haze and protective foil from glass and floors?',
+        question: 'Do you offer both one-off and periodic office cleaning?',
         answer:
-          'Absolutely. We safely remove protective films, sealant residue and cement haze using specialist surface-safe products and equipment.',
+          'Yes. We provide both one-off cleanings and periodic maintenance according to an agreed schedule.',
       },
     ],
     relatedSlugs: [
-      'site-cabin-cleaning',
-      'window-facade-cleaning',
-      'office-interior-cleaning',
+      'construction-handover-cleaning',
+      'hotel-cleaning',
+      'stairwell-vve-cleaning',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 12,
     seo: {
-      title: 'Construction & Handover Cleaning | Atlas Holland Cleaning',
+      title: 'Office cleaning | Atlas Holland B.V.',
       description:
-        'Professional construction and handover cleaning by VCA-certified crews. Dust-free and inspection-ready for new-build, renovation and commercial sites.',
+        'A clean and well-kept workplace for your employees and visitors. Cleaning of offices, meeting rooms, kitchens and sanitary facilities.',
     },
   },
   {
     id: 'srv-13',
-    slug: 'office-interior-cleaning',
-    slugEn: 'office-interior-cleaning',
+    slug: 'construction-handover-cleaning',
+    slugEn: 'construction-handover-cleaning',
     group: 'schoonmaak',
-    title: 'Office & Commercial Interior Cleaning',
-    shortTitle: 'Office & interior cleaning',
+    title: 'Construction and handover cleaning',
+    shortTitle: 'Construction & handover cleaning',
     oneLiner:
-      'Presentable workspaces, sanitary areas and reception zones maintained by dedicated crews and clear schedules.',
+      'Thorough cleaning after new construction or renovation. We remove construction dust and dirt and make spaces clean for handover and use.',
     heroPromise:
-      'A fresh, hygienic workplace boosts team wellbeing and leaves an immediate professional impression on clients and visitors.',
-    imageUrl: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-    imageAlt:
-      'Professional office and commercial interior cleaning by Atlas Holland Cleaning',
+      'Thorough cleaning after new construction or renovation. We remove construction dust and dirt and make spaces clean for handover and use.',
+    imageUrl: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+    imageAlt: 'Construction and handover cleaning after new build or renovation',
     cardImage: {
-      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-      alt: 'Professional office and commercial interior cleaning by Atlas Holland Cleaning',
+      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+      alt: 'Construction and handover cleaning after new build or renovation',
     },
     heroImage: {
-      url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-      alt: 'Professional office and commercial interior cleaning by Atlas Holland Cleaning',
+      url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+      alt: 'Construction and handover cleaning after new build or renovation',
     },
     whatWeDoParagraphs: [
-      'Atlas Holland Cleaning delivers scheduled and one-off interior cleaning for corporate offices, multi-tenant business centres, showrooms and logistics hubs. Frequency and shift windows are tailored around your business — early morning, daytime or after hours.',
-      'You work with familiar, vetted cleaning staff and a single dedicated contact. Through structured checklists, periodic quality audits and eco-conscious cleaning agents, we maintain consistently high hygiene standards.',
+      'After new construction or a renovation, construction dust and debris remain throughout the property. Atlas Holland provides thorough construction and handover cleaning so spaces are clean for handover and use.',
+      'We agree the scope of work and schedule with you in advance so everything lines up cleanly with your handover.',
     ],
     whatWeDoBullets: [
-      'Daily or weekly care for desks, meeting rooms, pantries, lobbies and restrooms',
-      'Dedicated on-site staff and direct communication with your account supervisor',
-      'Flexible after-hours or early-morning scheduling with zero workflow disruption',
-      'Periodic floor care, deep cleaning and washroom consumables available on request',
+      'Removal of construction dust and site dirt',
+      'Thorough cleaning after new build or renovation',
+      'Spaces delivered clean for handover and use',
+      'Execution and inspection according to agreed standards',
     ],
     applications: [
       {
-        title: 'Offices & headquarters',
+        title: 'New construction projects',
         description:
-          'Workstations, boardrooms, receptions and sanitary facilities kept consistently immaculate.',
-        iconName: 'Building',
+          'Thorough handover cleaning so spaces can be handed over cleanly.',
+        iconName: 'Building2',
       },
       {
-        title: 'Warehouses & logistics offices',
+        title: 'Renovation & refurbishment',
         description:
-          'Canteens, locker rooms, driver desks and office wings cleaned thoroughly and hygienically.',
-        iconName: 'Briefcase',
+          'Removal of fine dust and debris following renovation or remodelling works.',
+        iconName: 'HardHat',
       },
       {
-        title: 'Showrooms & client spaces',
+        title: 'Commercial buildings',
         description:
-          'Polished floors, glass partitions and customer lounges ready to welcome visitors.',
-        iconName: 'Sparkles',
+          'Cleaning of business premises, floors and sanitary areas before occupancy.',
+        iconName: 'ClipboardCheck',
       },
     ],
     faqs: [
       {
-        question: 'Can cleaning take place outside our regular office hours?',
+        question: 'When can you begin the handover cleaning?',
         answer:
-          'Yes. We schedule crews at whatever hours suit your operation best — early mornings, evenings or weekends.',
+          'We align the start date and schedule with you once construction or renovation work has been completed.',
       },
       {
-        question: 'Will we have a fixed cleaning team on site?',
+        question: 'Can you inspect the location beforehand for a quote?',
         answer:
-          'Yes. We assign familiar staff and a dedicated supervisor who know your building, security procedures and preferences inside out.',
+          'Yes. After your request, we discuss your wishes and visit the location when needed before providing a clear quote.',
       },
     ],
     relatedSlugs: [
-      'window-facade-cleaning',
-      'construction-handover-cleaning',
-      'solar-panel-cleaning',
+      'site-cabins-sanitary',
+      'office-cleaning',
+      'stairwell-vve-cleaning',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 13,
     seo: {
-      title: 'Office & Commercial Interior Cleaning | Atlas Holland Cleaning',
+      title: 'Construction and handover cleaning | Atlas Holland B.V.',
       description:
-        'Reliable office cleaning and scheduled commercial interior maintenance with dedicated crews, clear SLAs and flexible shifts.',
+        'Thorough cleaning after new construction or renovation. We remove construction dust and dirt and prepare spaces for handover and use.',
     },
   },
   {
     id: 'srv-14',
-    slug: 'window-facade-cleaning',
-    slugEn: 'window-facade-cleaning',
+    slug: 'site-cabins-sanitary',
+    slugEn: 'site-cabins-sanitary',
     group: 'schoonmaak',
-    title: 'Window Washing & Facade Cleaning',
-    shortTitle: 'Windows & facades',
+    title: 'Site cabins and sanitary facilities',
+    shortTitle: 'Site cabins & sanitary',
     oneLiner:
-      'Streak-free pure-water telewash window cleaning and safe facade washing for offices, business parks and multi-storey buildings.',
+      'Cleaning of construction cabins, temporary offices, canteens and sanitary facilities. One-off or periodic, tailored to your construction project.',
     heroPromise:
-      'Crystal-clear glass and clean cladding define your building’s first impression. We clean safely and streak-free at every height.',
-    imageUrl: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning specialist washing a commercial glass facade with pure-water telewash equipment',
+      'Cleaning of construction cabins, temporary offices, canteens and sanitary facilities. One-off or periodic, tailored to your construction project.',
+    imageUrl: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+    imageAlt: 'Cleaning of construction cabins, temporary site offices and sanitary facilities',
     cardImage: {
-      url: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-      alt: 'Atlas Holland Cleaning specialist washing a commercial glass facade with pure-water telewash equipment',
+      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+      alt: 'Cleaning of construction cabins, temporary site offices and sanitary facilities',
     },
     heroImage: {
-      url: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-      alt: 'Atlas Holland Cleaning specialist washing a commercial glass facade with pure-water telewash equipment',
+      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
+      alt: 'Cleaning of construction cabins, temporary site offices and sanitary facilities',
     },
     whatWeDoParagraphs: [
-      'Weathering, traffic soot and algae buildup dull your building’s exterior and accelerate wear on frames and cladding. Atlas Holland Cleaning provides scheduled and one-off window washing and facade cleaning nationwide.',
-      'Using demineralised pure-water telewash poles, traditional squeegee detailing and certified aerial platforms, we clean glazing, frames, fascia panels and commercial cladding without streaks or harsh chemicals. When street-side access is required, we can directly deploy our own traffic closures for safe work zones.',
+      'On construction sites, cabins, temporary offices, canteens and sanitary units see heavy daily use. Atlas Holland keeps these facilities clean and well-maintained.',
+      'Cleaning can be arranged as a one-off service or on a periodic schedule aligned with your construction project.',
     ],
     whatWeDoBullets: [
-      'Streak-free pure-water osmosis window washing reaching upper storeys safely',
-      'Cleaning of frames, composite cladding, signage and architectural fascia',
-      'VCA-certified specialists trained in aerial work platforms and telewash systems',
-      'Directly combinable with our own street closures along busy urban roads',
+      'Cleaning of construction cabins and temporary site offices',
+      'Maintenance of canteens and break rooms',
+      'Hygienic cleaning of sanitary facilities',
+      'One-off or periodic service aligned with your construction project',
     ],
     applications: [
       {
-        title: 'Office & glass buildings',
+        title: 'Site cabins & break rooms',
         description:
-          'Scheduled interior and exterior glass washing including frames and entrance canopies.',
-        iconName: 'Building2',
+          'Clean, well-kept break areas for everyone working on site.',
+        iconName: 'HardHat',
       },
       {
-        title: 'Industrial halls & cladding',
+        title: 'Temporary offices',
         description:
-          'Removal of atmospheric grime and green algae from sandwich panels and aluminium facades.',
+          'Tidy project offices and meeting cabins for site consultations.',
+        iconName: 'ClipboardCheck',
+      },
+      {
+        title: 'Sanitary units',
+        description:
+          'Periodic or one-off cleaning of toilets and washroom facilities.',
         iconName: 'Droplets',
-      },
-      {
-        title: 'City-centre properties',
-        description:
-          'Safe MEWP operation paired with pedestrian and road safety measures from a single partner.',
-        iconName: 'ShieldCheck',
       },
     ],
     faqs: [
       {
-        question: 'Why do you use pure osmosis water (telewash)?',
+        question: 'How often can site cabins and sanitary units be cleaned?',
         answer:
-          'Demineralised water contains zero lime or minerals, so glass dries completely streak-free, stays cleaner longer and requires no chemical detergents.',
-      },
-      {
-        question: 'Can you also arrange traffic control if a lift must be placed on a public road?',
-        answer:
-          'Yes — that is a core advantage of Atlas Holland. We can coordinate safe closures and certified traffic controllers directly through our own traffic division.',
+          'We agree the frequency together based on site occupancy and project duration — from one-off cleaning to a fixed periodic schedule.',
       },
     ],
     relatedSlugs: [
-      'solar-panel-cleaning',
-      'office-interior-cleaning',
       'construction-handover-cleaning',
+      'office-cleaning',
+      'event-cleaning',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 14,
     seo: {
-      title: 'Window Washing & Facade Cleaning | Atlas Holland Cleaning',
+      title: 'Site cabins and sanitary cleaning | Atlas Holland B.V.',
       description:
-        'Commercial pure-water telewash window cleaning and safe facade washing for offices, business parks and new developments across the Netherlands.',
+        'Cleaning of construction cabins, temporary offices, canteens and sanitary facilities. One-off or periodic, aligned with your project.',
     },
   },
   {
     id: 'srv-15',
-    slug: 'solar-panel-cleaning',
-    slugEn: 'solar-panel-cleaning',
+    slug: 'event-cleaning',
+    slugEn: 'event-cleaning',
     group: 'schoonmaak',
-    title: 'Solar Panel Cleaning',
-    shortTitle: 'Solar panel cleaning',
+    title: 'Event cleaning',
+    shortTitle: 'Event cleaning',
     oneLiner:
-      'Safe, scratch-free cleaning with pure osmosis water to restore peak energy yield on commercial solar roofs.',
+      'Cleaning before, during and after events. We take care of cleaning the grounds, used spaces and sanitary facilities according to the agreed schedule.',
     heroPromise:
-      'Bird droppings, fine dust and moss reduce PV output. We clean safely and gently so your commercial solar array performs at peak efficiency.',
-    imageUrl: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning specialist cleaning commercial rooftop solar panels with soft pure-water brushes',
+      'Cleaning before, during and after events. We take care of cleaning the grounds, used spaces and sanitary facilities according to the agreed schedule.',
+    imageUrl: '/assets/images/cleaning_event_site_1798447835289.jpg',
+    imageAlt: 'Event cleaning for event grounds, spaces and sanitary facilities',
     cardImage: {
-      url: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-      alt: 'Atlas Holland Cleaning specialist cleaning commercial rooftop solar panels with soft pure-water brushes',
+      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
+      alt: 'Event cleaning for event grounds, spaces and sanitary facilities',
     },
     heroImage: {
-      url: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-      alt: 'Atlas Holland Cleaning specialist cleaning commercial rooftop solar panels with soft pure-water brushes',
+      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
+      alt: 'Event cleaning for event grounds, spaces and sanitary facilities',
     },
     whatWeDoParagraphs: [
-      'On flat and low-tilt commercial rooftops, rain does not wash away stubborn bird droppings, pollen, soot or edge algae. Over time this reduces solar yield and can cause long-term hotspots across your PV installation.',
-      'Atlas Holland Cleaning washes commercial solar arrays with 100% mineral-free osmosis water and soft, non-abrasive solar brushes — never high-pressure jets or harsh chemicals. Your manufacturer warranty and anti-reflective glass coating remain fully protected.',
+      'Atlas Holland provides cleaning before, during and after events. We handle cleaning of the grounds, used spaces and sanitary facilities according to the agreed schedule.',
+      'Before your event, we review your venue, timetable and requirements so every task is clearly planned.',
     ],
     whatWeDoBullets: [
-      '100% scratch-free cleaning with demineralised osmosis water and zero chemicals',
-      'Preserves manufacturer warranties and delicate anti-reflective coatings',
-      'Safe working at height with fall protection and VCA-certified rooftop teams',
-      'Ideal for commercial rooftops, warehouses, logistics centres and agricultural halls',
+      'Cleaning before, during and after the event',
+      'Cleaning of the event grounds',
+      'Care for used indoor and outdoor spaces',
+      'Cleaning of sanitary facilities according to schedule',
     ],
     applications: [
       {
-        title: 'Warehouses & business parks',
+        title: 'Event grounds',
         description:
-          'Efficient scheduled cleaning of hundreds to thousands of panels on commercial roofs.',
-        iconName: 'Sun',
+          'Cleaning of outdoor grounds before, during and after the event.',
+        iconName: 'Music',
       },
       {
-        title: 'Industrial & agricultural roofs',
+        title: 'Used spaces',
         description:
-          'Targeted removal of stubborn dust, emissions and algae to recover lost kWh output.',
-        iconName: 'Zap',
+          'Cleaning of halls, marquees, reception areas and support spaces.',
+        iconName: 'Users',
       },
       {
-        title: 'Annual maintenance plans',
+        title: 'Sanitary facilities',
         description:
-          'Spring cleaning scheduled right ahead of peak solar generation months.',
-        iconName: 'CalendarCheck',
+          'Maintenance and cleaning of toilet facilities throughout the schedule.',
+        iconName: 'Sparkles',
       },
     ],
     faqs: [
       {
-        question: 'How often should commercial rooftop solar panels be cleaned?',
+        question: 'Can you clean both during and after our event?',
         answer:
-          'For low-angle commercial arrays we recommend cleaning once per year, ideally in spring. Sites near motorways, industry or farms often benefit from twice-yearly maintenance.',
-      },
-      {
-        question: 'Is osmosis cleaning safe for panel coatings and wiring?',
-        answer:
-          'Yes. We never use high-pressure washers or corrosive detergents — only low-pressure pure osmosis water and specialist soft brushes aligned with manufacturer guidelines.',
+          'Yes. We provide cleaning before, during and after events according to the schedule we agree with you in advance.',
       },
     ],
     relatedSlugs: [
-      'window-facade-cleaning',
-      'office-interior-cleaning',
-      'construction-handover-cleaning',
+      'site-cabins-sanitary',
+      'office-cleaning',
+      'hotel-cleaning',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 15,
     seo: {
-      title: 'Commercial Solar Panel Cleaning | Atlas Holland Cleaning',
+      title: 'Event cleaning | Atlas Holland B.V.',
       description:
-        'Safe, scratch-free commercial solar panel cleaning with pure osmosis water to protect warranties and maximise rooftop PV yield.',
+        'Cleaning before, during and after events. Cleaning of grounds, used spaces and sanitary facilities according to the agreed schedule.',
     },
   },
   {
     id: 'srv-16',
-    slug: 'event-site-cleanup',
-    slugEn: 'event-site-cleanup',
+    slug: 'hotel-cleaning',
+    slugEn: 'hotel-cleaning',
     group: 'schoonmaak',
-    title: 'Event & Festival Site Cleanup',
-    shortTitle: 'Event site cleanup',
+    title: 'Hotel cleaning',
+    shortTitle: 'Hotel cleaning',
     oneLiner:
-      'Fast, well-coordinated cleaning before, during and immediately after festivals, concerts and public events.',
+      'Cleaning of hotel rooms, bathrooms and common areas such as the reception, corridors and lifts. We align our work with occupancy and the hotel’s preferences.',
     heroPromise:
-      'From spotless visitor zones during peak crowds to broom-clean venues, car parks and surrounding streets after closing time.',
-    imageUrl: '/assets/images/cleaning_event_site_1798447835289.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning crew restoring a festival and event venue to spotless condition after the event',
+      'Cleaning of hotel rooms, bathrooms and common areas such as the reception, corridors and lifts. We align our work with occupancy and the hotel’s preferences.',
+    imageUrl: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+    imageAlt: 'Hotel cleaning of guest rooms, bathrooms, reception, corridors and lifts',
     cardImage: {
-      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
-      alt: 'Atlas Holland Cleaning crew restoring a festival and event venue to spotless condition after the event',
+      url: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+      alt: 'Hotel cleaning of guest rooms, bathrooms, reception, corridors and lifts',
     },
     heroImage: {
-      url: '/assets/images/cleaning_event_site_1798447835289.jpg',
-      alt: 'Atlas Holland Cleaning crew restoring a festival and event venue to spotless condition after the event',
+      url: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+      alt: 'Hotel cleaning of guest rooms, bathrooms, reception, corridors and lifts',
     },
     whatWeDoParagraphs: [
-      'A clean event venue elevates visitor satisfaction and ensures full compliance with municipal permit conditions. Atlas Holland Cleaning supplies disciplined cleaning crews for festivals, sporting events, trade fairs, concerts and corporate gatherings.',
-      'We handle live cleaning of public zones, backstage facilities and pedestrian routes during the event, followed by rapid overnight or post-event sweeps so the venue and surrounding streets are handed back on time. Even better: combine directly with our event traffic controllers and parking management.',
+      'Atlas Holland provides cleaning of hotel rooms, bathrooms and common areas such as the reception, corridors and lifts.',
+      'We align all work and scheduling closely with occupancy levels and the specific preferences of your hotel.',
     ],
     whatWeDoBullets: [
-      'Pre-event prep, live crowd-hours maintenance and rapid post-event site clearance',
-      'Litter sweeps, waste sorting and cleaning of VIP, backstage and crew zones',
-      'Night and weekend shifts geared toward tight municipal handover deadlines',
-      'Seamlessly integrated with Atlas Holland event traffic & parking operations',
+      'Cleaning of hotel rooms and bathrooms',
+      'Care for the reception, lobby and guest areas',
+      'Cleaning of corridors, lifts and other common areas',
+      'Aligned with occupancy and the hotel’s preferences',
     ],
     applications: [
       {
-        title: 'Festivals & outdoor concerts',
+        title: 'Hotel rooms & bathrooms',
         description:
-          'Litter teams, waste hub support and overnight post-show clearance for large crowds.',
-        iconName: 'Music',
+          'Thorough cleaning of rooms and bathrooms according to the agreed schedule.',
+        iconName: 'Sparkles',
       },
       {
-        title: 'Sports & city events',
+        title: 'Reception & common areas',
         description:
-          'Start/finish corridors, squares and access routes restored rapidly for local residents.',
-        iconName: 'Trophy',
+          'A well-kept welcome across the reception desk, lobby and shared spaces.',
+        iconName: 'Building2',
       },
       {
-        title: 'Trade shows & corporate events',
+        title: 'Corridors & lifts',
         description:
-          'Spotless exhibition halls, hospitality lounges and tidy load-out support.',
-        iconName: 'Users',
+          'Periodic cleaning of walkways, hallways and lifts aligned with hotel occupancy.',
+        iconName: 'Layers',
       },
     ],
     faqs: [
       {
-        question: 'Can we book event traffic controllers and site cleanup in one quote?',
+        question: 'How do you align cleaning with hotel occupancy?',
         answer:
-          'Yes! Select both services together in our quote form. One coordinator aligns crew scheduling, site briefings and venue handover end-to-end.',
-      },
-      {
-        question: 'Do your crews work overnight right after a festival ends?',
-        answer:
-          'Absolutely. Our cleanup teams deploy as soon as gates close so grounds, car parks and approach roads meet municipal deadlines.',
+          'We make clear scheduling agreements and tailor our work in consultation with you to match your hotel’s occupancy and wishes.',
       },
     ],
-    relatedSlugs: ['event-traffic-management', 'parking-management', 'site-cabin-cleaning'],
+    relatedSlugs: [
+      'office-cleaning',
+      'stairwell-vve-cleaning',
+      'school-cleaning',
+    ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 16,
     seo: {
-      title: 'Event & Festival Site Cleanup | Atlas Holland Cleaning',
+      title: 'Hotel cleaning | Atlas Holland B.V.',
       description:
-        'Professional cleaning before, during and after festivals, concerts and corporate events. Directly combinable with event traffic and parking management.',
+        'Cleaning of hotel rooms, bathrooms and common areas such as reception, corridors and lifts, aligned with occupancy and hotel preferences.',
     },
   },
   {
     id: 'srv-17',
-    slug: 'site-cabin-cleaning',
-    slugEn: 'site-cabin-cleaning',
+    slug: 'school-cleaning',
+    slugEn: 'school-cleaning',
     group: 'schoonmaak',
-    title: 'Construction Cabin & Site Welfare Cleaning',
-    shortTitle: 'Site cabin cleaning',
+    title: 'School cleaning',
+    shortTitle: 'School cleaning',
     oneLiner:
-      'Hygienic, fresh construction cabins, canteens, site offices and welfare sanitary units for a healthy job site.',
+      'Cleaning of classrooms, corridors, sanitary facilities and staff rooms. We schedule the work in consultation with you, fitting around school hours and building use.',
     heroPromise:
-      'Clean site cabins and hygienic sanitary units keep your construction crew healthy, comfortable and compliant with workplace standards.',
-    imageUrl: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-    imageAlt:
-      'Atlas Holland Cleaning specialist cleaning a modern construction site welfare cabin and office unit',
+      'Cleaning of classrooms, corridors, sanitary facilities and staff rooms. We schedule the work in consultation with you, fitting around school hours and building use.',
+    imageUrl: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+    imageAlt: 'School cleaning of classrooms, corridors, sanitary facilities and staff rooms',
     cardImage: {
-      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-      alt: 'Atlas Holland Cleaning specialist cleaning a modern construction site welfare cabin and office unit',
+      url: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+      alt: 'School cleaning of classrooms, corridors, sanitary facilities and staff rooms',
     },
     heroImage: {
-      url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-      alt: 'Atlas Holland Cleaning specialist cleaning a modern construction site welfare cabin and office unit',
+      url: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+      alt: 'School cleaning of classrooms, corridors, sanitary facilities and staff rooms',
     },
     whatWeDoParagraphs: [
-      'On active infrastructure and construction sites, dozens of workers track mud and dust through canteens and site offices every day. Without scheduled maintenance, welfare cabins and toilet blocks deteriorate quickly. Atlas Holland Cleaning keeps your entire site compound hygienic and presentable.',
-      'Our VCA-certified cleaning specialists are familiar with construction site safety rules and work efficiently around break schedules. Ideal for multi-week or multi-month projects, and easy to combine with our site access controllers and traffic management teams.',
+      'A clean, fresh environment is essential in any school building for students and staff alike. Atlas Holland provides cleaning of classrooms, corridors, sanitary facilities and staff rooms.',
+      'We always schedule the work in consultation with you, fitting around school hours and daily building use.',
     ],
     whatWeDoBullets: [
-      'Scheduled cleaning (1× to 5× per week) of canteens, site offices and changing cabins',
-      'Thorough sanitising of washrooms, toilets, sinks and kitchenette areas',
-      'VCA-certified crews equipped with PPE and experienced on active construction sites',
-      'Optional restocking of toilet paper, hand soap and paper towels',
+      'Cleaning of classrooms and learning spaces',
+      'Care for corridors, entrances and shared halls',
+      'Hygienic cleaning of sanitary facilities and staff rooms',
+      'Scheduled in consultation around school hours and building use',
     ],
     applications: [
       {
-        title: 'Civil & construction compounds',
+        title: 'Classrooms',
         description:
-          'Reliable multi-day cabin cleaning for main contractors and infrastructure teams.',
-        iconName: 'HardHat',
+          'Regular cleaning of teaching spaces, desks and floors outside lesson hours.',
+        iconName: 'GraduationCap',
       },
       {
-        title: 'Site management offices',
+        title: 'Corridors & sanitary areas',
         description:
-          'Presentable meeting cabins ready for client inspections and municipal briefings.',
-        iconName: 'ClipboardCheck',
+          'Thorough cleaning of high-traffic corridors and sanitary facilities.',
+        iconName: 'Droplets',
       },
       {
-        title: 'Sanitary & welfare units',
+        title: 'Staff rooms',
         description:
-          'Hygienic toilets, showers and break rooms maintained to workplace health standards.',
-        iconName: 'ShieldCheck',
+          'Clean teacher lounges, offices and meeting rooms for the school team.',
+        iconName: 'Building',
       },
     ],
     faqs: [
       {
-        question: 'How often are construction site cabins typically cleaned?',
+        question: 'When does school cleaning take place?',
         answer:
-          'Depending on crew size, we typically clean 2 to 3 times per week, or daily on larger projects with high sanitary usage.',
-      },
-      {
-        question: 'Are your cleaners VCA-certified for active construction sites?',
-        answer:
-          'Yes. Our personnel hold VCA certification and wear full PPE so they can work safely and compliantly on every construction compound.',
+          'We plan all cleaning tasks in consultation with the school so they fit smoothly around school hours and building usage.',
       },
     ],
     relatedSlugs: [
-      'construction-handover-cleaning',
-      'site-access-control',
-      'project-coordination',
+      'office-cleaning',
+      'hotel-cleaning',
+      'stairwell-vve-cleaning',
     ],
     featuredOnHome: false,
     status: 'published',
     statusEn: 'published',
     displayOrder: 17,
     seo: {
-      title: 'Construction Cabin & Site Welfare Cleaning | Atlas Holland Cleaning',
+      title: 'School cleaning | Atlas Holland B.V.',
       description:
-        'Scheduled cleaning of construction cabins, canteens, site offices and welfare sanitary units by VCA-certified crews across the Netherlands.',
+        'Cleaning of classrooms, corridors, sanitary facilities and staff rooms, scheduled in consultation around school hours and building use.',
+    },
+  },
+  {
+    id: 'srv-18',
+    slug: 'stairwell-vve-cleaning',
+    slugEn: 'stairwell-vve-cleaning',
+    group: 'schoonmaak',
+    title: 'Stairwell and VvE cleaning',
+    shortTitle: 'Stairwell & VvE cleaning',
+    oneLiner:
+      'Cleaning of common areas in apartment complexes, such as entrances, stairwells, lifts and corridors, based on an agreed cleaning schedule.',
+    heroPromise:
+      'Cleaning of common areas in apartment complexes, such as entrances, stairwells, lifts and corridors, based on an agreed cleaning schedule.',
+    imageUrl: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+    imageAlt: 'Stairwell and VvE cleaning of common areas in apartment complexes',
+    cardImage: {
+      url: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+      alt: 'Stairwell and VvE cleaning of common areas in apartment complexes',
+    },
+    heroImage: {
+      url: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+      alt: 'Stairwell and VvE cleaning of common areas in apartment complexes',
+    },
+    whatWeDoParagraphs: [
+      'A clean entrance and well-maintained common areas matter for every resident and visitor in an apartment complex. Atlas Holland provides stairwell and VvE cleaning for shared building spaces.',
+      'We clean entrances, stairwells, lifts and corridors based on an agreed cleaning schedule. Cleaning inside individual apartments is not included.',
+    ],
+    whatWeDoBullets: [
+      'Cleaning of entrances and main lobbies',
+      'Care for stairwells and handrails',
+      'Cleaning of lifts and shared corridors',
+      'Carried out according to an agreed cleaning schedule',
+    ],
+    applications: [
+      {
+        title: 'Entrances & lobbies',
+        description:
+          'A clean and welcoming main entrance for residents and visitors.',
+        iconName: 'Building2',
+      },
+      {
+        title: 'Stairwells & corridors',
+        description:
+          'Periodic cleaning of stairs, landings, railings and hallways.',
+        iconName: 'Layers',
+      },
+      {
+        title: 'Lifts & shared areas',
+        description:
+          'Well-kept elevator cabins, doors and common circulation spaces on schedule.',
+        iconName: 'Sparkles',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which areas are covered by VvE cleaning?',
+        answer:
+          'VvE cleaning covers the common areas of the apartment complex only — such as entrances, stairwells, lifts and corridors — and does not include cleaning inside individual residences.',
+      },
+    ],
+    relatedSlugs: [
+      'office-cleaning',
+      'construction-handover-cleaning',
+      'school-cleaning',
+    ],
+    featuredOnHome: false,
+    status: 'published',
+    statusEn: 'published',
+    displayOrder: 18,
+    seo: {
+      title: 'Stairwell and VvE cleaning | Atlas Holland B.V.',
+      description:
+        'Cleaning of common areas in apartment complexes, including entrances, stairwells, lifts and corridors, based on an agreed cleaning schedule.',
     },
   },
 ];
 
 export const DEFAULT_CLEANING_MEDIA_ASSETS: MediaAsset[] = [
   {
-    id: 'media-clean-1',
-    url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
-    storagePath: 'seed/cleaning_construction_handover.jpg',
-    filename: 'cleaning_construction_handover.jpg',
-    alt: 'Bouw- en opleverschoonmaak door Atlas Holland Cleaning',
-    altEn: 'Construction and handover cleaning by Atlas Holland Cleaning',
-    mimeType: 'image/jpeg',
-    sizeBytes: 853000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:00Z',
-  },
-  {
-    id: 'media-clean-2',
+    id: 'media-cleaning-1',
     url: '/assets/images/cleaning_office_interior_1798447831732.jpg',
-    storagePath: 'seed/cleaning_office_interior.jpg',
+    storagePath: 'assets/images/cleaning_office_interior_1798447831732.jpg',
     filename: 'cleaning_office_interior.jpg',
-    alt: 'Kantoorschoonmaak en interieuronderhoud door Atlas Holland Cleaning',
-    altEn: 'Office and commercial interior cleaning by Atlas Holland Cleaning',
+    alt: 'Kantoorschoonmaak door Atlas Holland',
+    altEn: 'Office cleaning by Atlas Holland',
     mimeType: 'image/jpeg',
     sizeBytes: 795000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:01Z',
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
   },
   {
-    id: 'media-clean-3',
-    url: '/assets/images/cleaning_window_facade_1798447832257.jpg',
-    storagePath: 'seed/cleaning_window_facade.jpg',
-    filename: 'cleaning_window_facade.jpg',
-    alt: 'Glasbewassing en gevelreiniging met osmose telewash door Atlas Holland Cleaning',
-    altEn: 'Window washing and facade cleaning with pure-water telewash by Atlas Holland Cleaning',
+    id: 'media-cleaning-2',
+    url: '/assets/images/cleaning_construction_handover_1798447831848.jpg',
+    storagePath: 'assets/images/cleaning_construction_handover_1798447831848.jpg',
+    filename: 'cleaning_construction_handover.jpg',
+    alt: 'Bouw- en opleveringsschoonmaak door Atlas Holland',
+    altEn: 'Construction and handover cleaning by Atlas Holland',
     mimeType: 'image/jpeg',
-    sizeBytes: 903000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:02Z',
+    sizeBytes: 853000,
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
   },
   {
-    id: 'media-clean-4',
-    url: '/assets/images/cleaning_solar_panels_1798447834100.jpg',
-    storagePath: 'seed/cleaning_solar_panels.jpg',
-    filename: 'cleaning_solar_panels.jpg',
-    alt: 'Zonnepanelen reiniging op bedrijfsdak door Atlas Holland Cleaning',
-    altEn: 'Commercial rooftop solar panel cleaning by Atlas Holland Cleaning',
-    mimeType: 'image/jpeg',
-    sizeBytes: 875000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:03Z',
-  },
-  {
-    id: 'media-clean-5',
-    url: '/assets/images/cleaning_event_site_1798447835289.jpg',
-    storagePath: 'seed/cleaning_event_site.jpg',
-    filename: 'cleaning_event_site.jpg',
-    alt: 'Evenementen- en terreinschoonmaak door Atlas Holland Cleaning',
-    altEn: 'Event and festival site cleanup by Atlas Holland Cleaning',
-    mimeType: 'image/jpeg',
-    sizeBytes: 1126000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:04Z',
-  },
-  {
-    id: 'media-clean-6',
+    id: 'media-cleaning-3',
     url: '/assets/images/cleaning_site_cabin_1798447835676.jpg',
-    storagePath: 'seed/cleaning_site_cabin.jpg',
+    storagePath: 'assets/images/cleaning_site_cabin_1798447835676.jpg',
     filename: 'cleaning_site_cabin.jpg',
-    alt: 'Bouwkeet- en schaftkeetschoonmaak door Atlas Holland Cleaning',
-    altEn: 'Construction cabin and site welfare cleaning by Atlas Holland Cleaning',
+    alt: 'Schoonmaak van bouwketen en sanitair door Atlas Holland',
+    altEn: 'Site cabins and sanitary facilities cleaning by Atlas Holland',
     mimeType: 'image/jpeg',
     sizeBytes: 759000,
-    width: 1408,
-    height: 768,
-    createdAt: '2026-12-28T08:50:05Z',
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
+  },
+  {
+    id: 'media-cleaning-4',
+    url: '/assets/images/cleaning_event_site_1798447835289.jpg',
+    storagePath: 'assets/images/cleaning_event_site_1798447835289.jpg',
+    filename: 'cleaning_event_site.jpg',
+    alt: 'Evenementenschoonmaak door Atlas Holland',
+    altEn: 'Event cleaning by Atlas Holland',
+    mimeType: 'image/jpeg',
+    sizeBytes: 1120000,
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
+  },
+  {
+    id: 'media-cleaning-5',
+    url: '/assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+    storagePath: 'assets/images/cleaning_hotel_lobby_1798484544724.jpg',
+    filename: 'cleaning_hotel_lobby.jpg',
+    alt: 'Hotelschoonmaak door Atlas Holland',
+    altEn: 'Hotel cleaning by Atlas Holland',
+    mimeType: 'image/jpeg',
+    sizeBytes: 818000,
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
+  },
+  {
+    id: 'media-cleaning-6',
+    url: '/assets/images/cleaning_school_classroom_1798484546068.jpg',
+    storagePath: 'assets/images/cleaning_school_classroom_1798484546068.jpg',
+    filename: 'cleaning_school_classroom.jpg',
+    alt: 'Schoolschoonmaak door Atlas Holland',
+    altEn: 'School cleaning by Atlas Holland',
+    mimeType: 'image/jpeg',
+    sizeBytes: 760000,
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
+  },
+  {
+    id: 'media-cleaning-7',
+    url: '/assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+    storagePath: 'assets/images/cleaning_stairwell_vve_1798484544998.jpg',
+    filename: 'cleaning_stairwell_vve.jpg',
+    alt: 'Trappenhuis- en VvE-schoonmaak door Atlas Holland',
+    altEn: 'Stairwell and VvE cleaning by Atlas Holland',
+    mimeType: 'image/jpeg',
+    sizeBytes: 725000,
+    width: 1600,
+    height: 900,
+    createdAt: '2026-12-28T00:00:00.000Z',
   },
 ];

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, useReducedMotion } from 'motion/react';
 import { useCms } from '@/cms/CmsContext';
 import { getLocalizedPath } from '@/i18n/routes';
 
@@ -85,7 +86,7 @@ export function AtlasLogo({
       aria-label={homeAria}
       className={`inline-flex items-center ${sizeConfig.gap} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-atlas-orange shrink-0 group ${className}`}
     >
-      <span className={`relative ${sizeConfig.iconBox} shrink-0 rounded-xl overflow-hidden shadow-xs`}>
+      <span className={`relative ${sizeConfig.iconBox} shrink-0 rounded-xl overflow-hidden shadow-xs transition-transform duration-200 group-hover:scale-105`}>
         <Image
           src={ATLAS_BRAND_LOGO_SVG}
           alt={`${settings.companyName} Logo`}
@@ -122,7 +123,7 @@ export function SwooshArcBackdrop({ className = '' }: { className?: string }) {
       viewBox="0 0 600 600"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none animate-atlas-float ${className}`}
     >
       <path
         d="M 490 80 C 590 250, 500 490, 290 540 C 145 575, 35 495, 15 390 C 90 475, 225 505, 345 460 C 485 405, 530 230, 490 80 Z"
@@ -134,14 +135,44 @@ export function SwooshArcBackdrop({ className = '' }: { className?: string }) {
 }
 
 /**
- * Thin curved orange swoosh underline for emphasised headline phrases.
+ * Thin curved orange swoosh underline for emphasised headline phrases,
+ * with a clean left-to-right draw-in reveal.
  */
-export function SwooshUnderline({ className = '' }: { className?: string }) {
+export function SwooshUnderline({
+  className = '',
+  delay = 0.35,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <svg
+        viewBox="0 0 320 18"
+        fill="none"
+        aria-hidden="true"
+        className={`w-full h-3.5 mt-1 pointer-events-none select-none ${className}`}
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 4 14 C 95 2, 225 2, 316 11 C 235 7, 105 8, 4 14 Z"
+          fill="#FF6A00"
+        />
+      </svg>
+    );
+  }
+
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 320 18"
       fill="none"
       aria-hidden="true"
+      initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }}
+      whileInView={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.72, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`w-full h-3.5 mt-1 pointer-events-none select-none ${className}`}
       preserveAspectRatio="none"
     >
@@ -149,6 +180,6 @@ export function SwooshUnderline({ className = '' }: { className?: string }) {
         d="M 4 14 C 95 2, 225 2, 316 11 C 235 7, 105 8, 4 14 Z"
         fill="#FF6A00"
       />
-    </svg>
+    </motion.svg>
   );
 }

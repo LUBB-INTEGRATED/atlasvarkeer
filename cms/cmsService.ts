@@ -917,9 +917,20 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       const defaultCleaningGroup = defaultBase.servicesOverview.groups.find(
         (g) => g.key === 'schoonmaak'
       );
+      const incomingCleaning = p.home?.cleaningSection;
+      const isLegacyCleaningSection =
+        !!incomingCleaning &&
+        (incomingCleaning.titleLine1 === 'Professionele reiniging' ||
+          incomingCleaning.titleLine1 === 'Professional cleaning' ||
+          incomingCleaning.eyebrow === 'ATLAS HOLLAND CLEANING');
+
       const mergedGroups = incomingGroups
         ? incomingGroups.some((g) => g.key === 'schoonmaak')
-          ? incomingGroups
+          ? isLegacyCleaningSection && defaultCleaningGroup
+            ? incomingGroups.map((g) =>
+                g.key === 'schoonmaak' ? defaultCleaningGroup : g
+              )
+            : incomingGroups
           : defaultCleaningGroup
           ? [...incomingGroups, defaultCleaningGroup]
           : incomingGroups
@@ -930,7 +941,10 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
         home: {
           ...defaultBase.home,
           ...p.home,
-          cleaningSection: p.home?.cleaningSection || defaultBase.home.cleaningSection,
+          cleaningSection:
+            !incomingCleaning || isLegacyCleaningSection
+              ? defaultBase.home.cleaningSection
+              : incomingCleaning,
         },
         servicesOverview: {
           ...defaultBase.servicesOverview,
@@ -994,16 +1008,33 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
       DEFAULT_CMS_SNAPSHOT.servicesEn || []
     ).filter((s) => s.group === 'schoonmaak');
 
+    const isLegacyDraftCleaning = (list: CmsServiceItem[]) =>
+      list.some(
+        (s) =>
+          s.slug === 'glasbewassing-gevelreiniging' ||
+          s.slug === 'zonnepanelen-reiniging' ||
+          s.slug === 'window-facade-cleaning' ||
+          s.slug === 'solar-panel-cleaning'
+      ) &&
+      !list.some(
+        (s) => s.slug === 'hotelschoonmaak' || s.slug === 'hotel-cleaning'
+      );
+
     const rawServicesEn: CmsServiceItem[] =
       (siteMap.get('services_en_backup') as CmsServiceItem[]) ||
       localSnap.servicesEn ||
       DEFAULT_CMS_SNAPSHOT.servicesEn ||
       [];
-    const servicesEn: CmsServiceItem[] = rawServicesEn.some(
+    const servicesEn: CmsServiceItem[] = !rawServicesEn.some(
       (s) => s.group === 'schoonmaak'
     )
-      ? rawServicesEn
-      : [...rawServicesEn, ...defaultEnCleaningServices];
+      ? [...rawServicesEn, ...defaultEnCleaningServices]
+      : isLegacyDraftCleaning(rawServicesEn)
+      ? [
+          ...rawServicesEn.filter((s) => s.group !== 'schoonmaak'),
+          ...defaultEnCleaningServices,
+        ]
+      : rawServicesEn;
 
     const vacanciesEn: CmsVacancyItem[] =
       (siteMap.get('vacancies_en_backup') as CmsVacancyItem[]) ||
@@ -1031,11 +1062,16 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
         ? srvRes.data.map((r) => mapRowToService(r as Record<string, unknown>))
         : (siteMap.get('services_backup') as CmsServiceItem[]) || localSnap.services;
 
-    const rawServices: CmsServiceItem[] = rawServicesFromDb.some(
+    const rawServices: CmsServiceItem[] = !rawServicesFromDb.some(
       (s) => s.group === 'schoonmaak'
     )
-      ? rawServicesFromDb
-      : [...rawServicesFromDb, ...defaultNlCleaningServices];
+      ? [...rawServicesFromDb, ...defaultNlCleaningServices]
+      : isLegacyDraftCleaning(rawServicesFromDb)
+      ? [
+          ...rawServicesFromDb.filter((s) => s.group !== 'schoonmaak'),
+          ...defaultNlCleaningServices,
+        ]
+      : rawServicesFromDb;
 
     const services: CmsServiceItem[] = rawServices.map((s, idx) => {
       const enMatch =

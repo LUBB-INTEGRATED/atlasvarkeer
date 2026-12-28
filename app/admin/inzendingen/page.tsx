@@ -44,6 +44,8 @@ const PAYLOAD_FIELD_LABELS: Record<string, { nl: string; en: string }> = {
   bedrijf: { nl: 'Bedrijf / organisatie', en: 'Company / organization' },
   locatie: { nl: 'Projectlocatie', en: 'Project location' },
   projectType: { nl: 'Projecttype', en: 'Project type' },
+  categorie: { nl: 'Categorie', en: 'Category' },
+  typeSchoonmaak: { nl: 'Type schoonmaak', en: 'Type of cleaning' },
   diensten: { nl: 'Gevraagde diensten', en: 'Requested services' },
   gekozenDiensten: { nl: 'Gekozen diensten', en: 'Selected services' },
   startDatum: { nl: 'Startdatum', en: 'Start date' },
@@ -507,16 +509,19 @@ export default function AdminInzendingenPage() {
       consumedKeys.add('organisatie');
     }
 
-    const selectedServicesRaw = Array.isArray(p.gekozenDiensten)
+    const selectedServicesRaw = Array.isArray(p.typeSchoonmaak) && p.typeSchoonmaak.length > 0
+      ? p.typeSchoonmaak
+      : Array.isArray(p.gekozenDiensten)
       ? p.gekozenDiensten
       : Array.isArray(p.diensten)
       ? p.diensten
       : [];
-    const selectedServices = selectedServicesRaw.map((slug) => ({
-      slug: String(slug),
-      label: serviceNameMap.get(String(slug)) || String(slug),
+    const selectedServices = selectedServicesRaw.map((entry) => ({
+      slug: String(entry),
+      label: serviceNameMap.get(String(entry)) || String(entry),
     }));
     if (selectedServices.length > 0) {
+      consumedKeys.add('typeSchoonmaak');
       consumedKeys.add('gekozenDiensten');
       consumedKeys.add('diensten');
     }

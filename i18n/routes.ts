@@ -4,6 +4,7 @@ export type RouteKey =
   | 'home'
   | 'services'
   | 'serviceDetail'
+  | 'cleaning'
   | 'projects'
   | 'projectDetail'
   | 'about'
@@ -19,6 +20,7 @@ export const STATIC_ROUTES: Record<RouteKey, { nl: string; en: string }> = {
   home: { nl: '/', en: '/en' },
   services: { nl: '/diensten', en: '/en/services' },
   serviceDetail: { nl: '/diensten/:slug', en: '/en/services/:slug' },
+  cleaning: { nl: '/schoonmaak', en: '/en/cleaning' },
   projects: { nl: '/projecten', en: '/en/projects' },
   projectDetail: { nl: '/projecten/:slug', en: '/en/projects/:slug' },
   about: { nl: '/over-ons', en: '/en/about' },
@@ -43,12 +45,13 @@ export const SERVICE_SLUG_MAP_NL_TO_EN: Record<string, string> = {
   parkeerbegeleiding: 'parking-management',
   motorbegeleiding: 'motorcycle-escort',
   calamiteiten: 'emergency-response',
-  'bouw-opleverschoonmaak': 'construction-handover-cleaning',
-  'kantoorschoonmaak-interieur': 'office-interior-cleaning',
-  'glasbewassing-gevelreiniging': 'window-facade-cleaning',
-  'zonnepanelen-reiniging': 'solar-panel-cleaning',
-  'evenementen-terreinschoonmaak': 'event-site-cleanup',
-  'bouwkeet-schoonmaak': 'site-cabin-cleaning',
+  kantoorschoonmaak: 'office-cleaning',
+  'bouw-en-opleveringsschoonmaak': 'construction-handover-cleaning',
+  'bouwketen-en-sanitair': 'site-cabins-sanitary',
+  evenementenschoonmaak: 'event-cleaning',
+  hotelschoonmaak: 'hotel-cleaning',
+  schoolschoonmaak: 'school-cleaning',
+  'trappenhuis-vve-schoonmaak': 'stairwell-vve-cleaning',
 };
 
 export const SERVICE_SLUG_MAP_EN_TO_NL: Record<string, string> = Object.fromEntries(

@@ -65,15 +65,37 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
             (s) => s.group === 'schoonmaak'
           );
 
+          const isLegacyDraftCleaning = (list: typeof defaultNlCleaningServices) =>
+            list.some(
+              (s) =>
+                s.slug === 'glasbewassing-gevelreiniging' ||
+                s.slug === 'zonnepanelen-reiniging' ||
+                s.slug === 'window-facade-cleaning' ||
+                s.slug === 'solar-panel-cleaning'
+            ) &&
+            !list.some(
+              (s) => s.slug === 'hotelschoonmaak' || s.slug === 'hotel-cleaning'
+            );
+
           const rawNlServices = saved.services || DEFAULT_CMS_SNAPSHOT.services;
-          const hydratedNlServices = rawNlServices.some((s) => s.group === 'schoonmaak')
-            ? rawNlServices
-            : [...rawNlServices, ...defaultNlCleaningServices];
+          const hydratedNlServices = !rawNlServices.some((s) => s.group === 'schoonmaak')
+            ? [...rawNlServices, ...defaultNlCleaningServices]
+            : isLegacyDraftCleaning(rawNlServices)
+            ? [
+                ...rawNlServices.filter((s) => s.group !== 'schoonmaak'),
+                ...defaultNlCleaningServices,
+              ]
+            : rawNlServices;
 
           const rawEnServices = saved.servicesEn || defaultEnServices;
-          const hydratedEnServices = rawEnServices.some((s) => s.group === 'schoonmaak')
-            ? rawEnServices
-            : [...rawEnServices, ...defaultEnCleaningServices];
+          const hydratedEnServices = !rawEnServices.some((s) => s.group === 'schoonmaak')
+            ? [...rawEnServices, ...defaultEnCleaningServices]
+            : isLegacyDraftCleaning(rawEnServices)
+            ? [
+                ...rawEnServices.filter((s) => s.group !== 'schoonmaak'),
+                ...defaultEnCleaningServices,
+              ]
+            : rawEnServices;
 
           const nlServices = hydratedNlServices.map((s) => {
             const enMatch =
@@ -135,9 +157,23 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
             const defaultCleaningGroup = base.servicesOverview.groups.find(
               (g) => g.key === 'schoonmaak'
             );
+            const incomingCleaning = incoming?.home?.cleaningSection;
+            const isLegacyCleaningHero =
+              incomingCleaning &&
+              (incomingCleaning.secondaryCtaLabel?.includes('6') ||
+                incomingCleaning.subtitle?.includes('zonnepanelen') ||
+                incomingCleaning.subtitle?.includes('solar panels'));
+
             const mergedGroups = incomingGroups
               ? incomingGroups.some((g) => g.key === 'schoonmaak')
-                ? incomingGroups
+                ? incomingGroups.map((g) =>
+                    g.key === 'schoonmaak' &&
+                    (g.description?.includes('zonnepanelen') ||
+                      g.description?.includes('solar panel')) &&
+                    defaultCleaningGroup
+                      ? defaultCleaningGroup
+                      : g
+                  )
                 : defaultCleaningGroup
                 ? [...incomingGroups, defaultCleaningGroup]
                 : incomingGroups
@@ -149,7 +185,10 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
               home: {
                 ...base.home,
                 ...(incoming?.home || {}),
-                cleaningSection: incoming?.home?.cleaningSection || base.home.cleaningSection,
+                cleaningSection:
+                  !incomingCleaning || isLegacyCleaningHero
+                    ? base.home.cleaningSection
+                    : incomingCleaning,
               },
               servicesOverview: {
                 ...base.servicesOverview,

@@ -43,10 +43,8 @@ export default function DienstenOverviewPage() {
         const groupServices = publishedServices.filter((s) => s.group === group.key);
         const bgClass = groupIndex % 2 === 0 ? 'bg-white' : 'bg-atlas-grey';
         const isCleaning = group.key === 'schoonmaak';
-        const cleaningQuoteHref =
-          locale === 'en'
-            ? '/en/request-quote?category=cleaning'
-            : '/offerte-aanvragen?categorie=schoonmaak';
+        const cleaningPageHref = getLocalizedPath('cleaning', locale);
+        const cleaningQuoteHref = `${cleaningPageHref}#offerte-schoonmaak`;
 
         return (
           <section
@@ -69,17 +67,29 @@ export default function DienstenOverviewPage() {
                 </div>
 
                 {isCleaning && (
-                  <Link
-                    href={cleaningQuoteHref}
-                    className="inline-flex items-center gap-2 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors shadow-sm whitespace-nowrap shrink-0 self-start md:self-auto"
-                  >
-                    <span>
-                      {locale === 'en'
-                        ? 'Request a cleaning quote'
-                        : 'Schoonmaakofferte aanvragen'}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={2.25} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3 self-start md:self-auto shrink-0">
+                    <Link
+                      href={cleaningPageHref}
+                      className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 text-atlas-black border border-neutral-300 font-bold text-sm px-5 py-3.5 rounded-full transition-colors whitespace-nowrap"
+                    >
+                      <span>
+                        {locale === 'en'
+                          ? 'View Cleaning page'
+                          : 'Bekijk Schoonmaakpagina'}
+                      </span>
+                    </Link>
+                    <Link
+                      href={cleaningQuoteHref}
+                      className="inline-flex items-center gap-2 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors shadow-sm whitespace-nowrap"
+                    >
+                      <span>
+                        {locale === 'en'
+                          ? 'Request a quote'
+                          : 'Vraag een offerte aan'}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4" strokeWidth={2.25} />
+                    </Link>
+                  </div>
                 )}
               </div>
 

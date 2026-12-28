@@ -22,6 +22,7 @@ import {
   formatMailHref,
 } from '@/cms/CmsContext';
 import { AtlasLogo } from './AtlasLogo';
+import { Reveal } from './MotionPrimitives';
 import { getLocalizedPath } from '@/i18n/routes';
 import { PUBLIC_UI } from '@/i18n/dictionary';
 
@@ -49,7 +50,7 @@ export function Footer() {
     <footer className="bg-atlas-black text-white border-t-4 border-atlas-orange">
       {/* Main 4-Column Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <Reveal distance={16} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Light Logo, Tagline, Socials (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <AtlasLogo variant="light-on-dark" size="lg" />
@@ -67,7 +68,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Instagram ${settings.socials.instagram.label}`}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-colors border border-white/10"
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-white/10"
                   >
                     <Instagram className="w-4 h-4" strokeWidth={1.75} />
                   </a>
@@ -78,7 +79,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`LinkedIn ${settings.socials.linkedin.label}`}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-colors border border-white/10"
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-white/10"
                   >
                     <Linkedin className="w-4 h-4" strokeWidth={1.75} />
                   </a>
@@ -89,7 +90,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`TikTok ${settings.socials.tiktok.label}`}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-colors border border-white/10"
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-white/10"
                   >
                     <Share2 className="w-4 h-4" strokeWidth={1.75} />
                   </a>
@@ -100,7 +101,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Facebook ${settings.socials.facebook.label}`}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-colors border border-white/10"
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-atlas-orange text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-white/10"
                   >
                     <Facebook className="w-4 h-4" strokeWidth={1.75} />
                   </a>
@@ -111,7 +112,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp ${settings.phoneDisplay}`}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#25D366] text-white flex items-center justify-center transition-colors border border-white/10"
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#25D366] text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-white/10"
                   >
                     <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
                   </a>
@@ -138,10 +139,10 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href={`${getLocalizedPath('services', locale)}#schoonmaak`}
+                  href={getLocalizedPath('cleaning', locale)}
                   className="text-neutral-200 hover:text-atlas-orange font-semibold transition-colors"
                 >
-                  Atlas Holland Cleaning
+                  {ui.nav.cleaning}
                 </Link>
               </li>
               <li className="pt-1">
@@ -295,7 +296,7 @@ export function Footer() {
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
 
         {/* Certification Strip */}
         {visibleCertificates.length > 0 && (

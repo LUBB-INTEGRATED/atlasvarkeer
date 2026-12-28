@@ -6,6 +6,7 @@ import { CmsProvider } from '@/cms/CmsContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingCallButton } from '@/components/FloatingCallButton';
+import { MotionRoot, PageTransitionShell } from '@/components/MotionPrimitives';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -94,10 +95,12 @@ export default function RootLayout({
         className="min-h-screen flex flex-col bg-white text-atlas-ink antialiased selection:bg-atlas-orange selection:text-white"
       >
         <CmsProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatingCallButton />
+          <MotionRoot>
+            <Header />
+            <PageTransitionShell>{children}</PageTransitionShell>
+            <Footer />
+            <FloatingCallButton />
+          </MotionRoot>
         </CmsProvider>
       </body>
     </html>

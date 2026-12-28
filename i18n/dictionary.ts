@@ -5,6 +5,7 @@ export const PUBLIC_UI = {
     nav: {
       home: 'Home',
       services: 'Diensten',
+      cleaning: 'Schoonmaak',
       allServices: 'Alle diensten bekijken',
       projects: 'Projecten',
       training: 'Opleidingen',
@@ -18,7 +19,7 @@ export const PUBLIC_UI = {
         operationeel: 'Operationeel op locatie',
         'planning-advies': 'Planning & advies',
         totaaloplossingen: 'Totaaloplossingen',
-        schoonmaak: 'Atlas Holland Cleaning',
+        schoonmaak: 'Schoonmaak',
       },
     },
     projects: {
@@ -124,6 +125,7 @@ export const PUBLIC_UI = {
     nav: {
       home: 'Home',
       services: 'Services',
+      cleaning: 'Cleaning',
       allServices: 'View all services',
       projects: 'Projects',
       training: 'Training',
@@ -137,7 +139,7 @@ export const PUBLIC_UI = {
         operationeel: 'On-site Operations',
         'planning-advies': 'Planning & Consultancy',
         totaaloplossingen: 'Turnkey Traffic Solutions',
-        schoonmaak: 'Atlas Holland Cleaning',
+        schoonmaak: 'Cleaning',
       },
     },
     projects: {

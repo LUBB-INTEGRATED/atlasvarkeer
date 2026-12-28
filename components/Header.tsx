@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Phone,
   ArrowUpRight,
@@ -98,6 +99,7 @@ export function Header() {
       href: getLocalizedPath('services', locale),
       hasMegaMenu: true,
     },
+    { label: ui.nav.cleaning, href: getLocalizedPath('cleaning', locale) },
     { label: ui.nav.projects, href: getLocalizedPath('projects', locale) },
     { label: ui.nav.about, href: getLocalizedPath('about', locale) },
     { label: ui.nav.careers, href: getLocalizedPath('careers', locale) },
@@ -127,6 +129,8 @@ export function Header() {
     if (pathname === '/' || pathname === '/en') return '/admin/paginas?tab=home';
     if (pathname === '/diensten' || pathname === '/en/services')
       return '/admin/paginas?tab=servicesOverview';
+    if (pathname === '/schoonmaak' || pathname === '/en/cleaning')
+      return '/admin/diensten';
     if (pathname.startsWith('/diensten/') || pathname.startsWith('/en/services/'))
       return '/admin/diensten';
     if (pathname === '/projecten' || pathname === '/en/projects')
@@ -244,10 +248,10 @@ export function Header() {
 
         {/* Main Sticky Navigation Bar */}
         <div
-          className={`w-full transition-all duration-200 bg-white ${
+          className={`w-full transition-all duration-300 ${
             isScrolled
-              ? 'shadow-md border-b border-neutral-200/80 py-2.5'
-              : 'border-b border-neutral-100 py-4'
+              ? 'bg-white/92 backdrop-blur-md shadow-[0_8px_30px_rgba(17,17,17,0.07)] border-b border-neutral-200/80 py-2.5'
+              : 'bg-white border-b border-neutral-100 py-4'
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
@@ -257,7 +261,7 @@ export function Header() {
             {/* Zone 2: Center Main Navigation (Desktop) */}
             <nav
               aria-label={locale === 'en' ? 'Main navigation' : 'Hoofdnavigatie'}
-              className="hidden lg:flex items-center gap-6 text-sm font-semibold text-atlas-ink"
+              className="hidden lg:flex items-center gap-5 text-sm font-semibold text-atlas-ink"
             >
               {navItems.map((item) => {
                 const isHome = item.href === '/' || item.href === '/en';
@@ -311,13 +315,25 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`py-2 transition-colors whitespace-nowrap shrink-0 relative ${
+                    className={`py-2 transition-colors whitespace-nowrap shrink-0 relative group ${
                       isActive
-                        ? 'text-atlas-orange after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-atlas-orange'
+                        ? 'text-atlas-orange'
                         : 'text-atlas-ink hover:text-atlas-orange'
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {isActive ? (
+                      <motion.span
+                        layoutId="atlas-nav-indicator"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-atlas-orange rounded-full"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-atlas-orange/70 rounded-full scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"
+                      />
+                    )}
                   </Link>
                 );
               })}
@@ -327,10 +343,13 @@ export function Header() {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href={getLocalizedPath('quote', locale)}
-                className="hidden sm:inline-flex items-center gap-2 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-orange"
+                className="group btn-atlas-sheen hidden sm:inline-flex items-center gap-2 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-semibold text-sm px-5 py-2.5 rounded-full whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-orange"
               >
                 <span>{settings.headerCtaLabel || ui.nav.requestQuote}</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={2}
+                />
               </Link>
 
               <button
@@ -346,12 +365,17 @@ export function Header() {
           </div>
 
           {/* Desktop Mega-Menu for Diensten / Services */}
-          {megaMenuOpen && (
-            <div
-              onMouseEnter={handleMegaEnter}
-              onMouseLeave={handleMegaLeave}
-              className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-neutral-200 shadow-xl"
-            >
+          <AnimatePresence>
+            {megaMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={handleMegaEnter}
+                onMouseLeave={handleMegaLeave}
+                className="hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-lg border-b border-neutral-200 shadow-2xl"
+              >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="grid grid-cols-4 gap-6">
                   {pages.servicesOverview.groups.map((group) => {
@@ -364,7 +388,11 @@ export function Header() {
                       <div key={group.key} className="space-y-4">
                         <div className="border-b border-neutral-200 pb-3">
                           <Link
-                            href={`${getLocalizedPath('services', locale)}#${group.key}`}
+                            href={
+                              group.key === 'schoonmaak'
+                                ? getLocalizedPath('cleaning', locale)
+                                : `${getLocalizedPath('services', locale)}#${group.key}`
+                            }
                             onClick={() => setMegaMenuOpen(false)}
                             className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] text-atlas-orange hover:text-atlas-orange-dark transition-colors"
                           >
@@ -436,18 +464,24 @@ export function Header() {
                   </Link>
                 </div>
               </div>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Full-Screen Mobile Drawer Menu */}
-        {mobileMenuOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={locale === 'en' ? 'Mobile navigation menu' : 'Mobiel navigatiemenu'}
-            className="fixed inset-0 z-50 lg:hidden bg-white flex flex-col justify-between overflow-y-auto"
-          >
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={locale === 'en' ? 'Mobile navigation menu' : 'Mobiel navigatiemenu'}
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-0 z-50 lg:hidden bg-white flex flex-col justify-between overflow-y-auto"
+            >
             <div>
               <div className="px-4 sm:px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
                 <AtlasLogo variant="dark-on-light" size="sm" />
@@ -525,36 +559,46 @@ export function Header() {
                           </button>
                         </div>
 
-                        {mobileServicesExpanded && (
-                          <div className="mt-2 pl-3 space-y-5 pb-3">
-                            {pages.servicesOverview.groups.map((group) => {
-                              const groupHeading =
-                                (group as { title?: string; label?: string }).title ||
-                                (group as { title?: string; label?: string }).label ||
-                                ui.nav.groups[group.key];
-                              return (
-                                <div key={group.key}>
-                                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-atlas-orange mb-2">
-                                    {groupHeading}
-                                  </p>
-                                  <ul className="space-y-1.5 border-l-2 border-neutral-200 pl-3">
-                                    {getGroupServices(group.key).map((s) => (
-                                      <li key={s.slug}>
-                                        <Link
-                                          href={getLocalizedPath('serviceDetail', locale, s.slug)}
-                                          onClick={() => setMobileMenuOpen(false)}
-                                          className="block py-1.5 text-base font-medium text-atlas-ink hover:text-atlas-orange"
-                                        >
-                                          {s.title}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
+                        <AnimatePresence initial={false}>
+                          {mobileServicesExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="mt-2 pl-3 space-y-5 pb-3">
+                                {pages.servicesOverview.groups.map((group) => {
+                                  const groupHeading =
+                                    (group as { title?: string; label?: string }).title ||
+                                    (group as { title?: string; label?: string }).label ||
+                                    ui.nav.groups[group.key];
+                                  return (
+                                    <div key={group.key}>
+                                      <p className="text-xs font-bold uppercase tracking-[0.15em] text-atlas-orange mb-2">
+                                        {groupHeading}
+                                      </p>
+                                      <ul className="space-y-1.5 border-l-2 border-neutral-200 pl-3">
+                                        {getGroupServices(group.key).map((s) => (
+                                          <li key={s.slug}>
+                                            <Link
+                                              href={getLocalizedPath('serviceDetail', locale, s.slug)}
+                                              onClick={() => setMobileMenuOpen(false)}
+                                              className="block py-1.5 text-base font-medium text-atlas-ink hover:text-atlas-orange"
+                                            >
+                                              {s.title}
+                                            </Link>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                     );
                   }
@@ -604,8 +648,9 @@ export function Header() {
                 </div>
               )}
             </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Admin Quick-Edit Bar (shown only when a verified Supabase admin browses public pages) */}

@@ -875,8 +875,8 @@ export function OfferteFormClient() {
                           placeholder={
                             hasCleaningSelected && !hasTrafficSelected
                               ? locale === 'en'
-                                ? 'E.g. handover cleaning for 12 apartments, weekly office cleaning, solar array wash...'
-                                : 'Bijv. opleverschoonmaak 12 woningen, wekelijkse kantoorschoonmaak, zonnepanelen...'
+                                ? 'E.g. weekly office cleaning, construction handover cleaning, hotel or school cleaning...'
+                                : 'Bijv. wekelijkse kantoorschoonmaak, bouw- en opleveringsschoonmaak, hotel- of schoolschoonmaak...'
                               : locale === 'en'
                               ? 'E.g. asphalting, crane setup, cable & utility works, event...'
                               : 'Bijv. asfaltering, kraanopstelling, kabel- en leidingwerk, evenement...'
