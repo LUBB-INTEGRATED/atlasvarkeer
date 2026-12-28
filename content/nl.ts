@@ -97,26 +97,25 @@ export const NL_CONTENT = {
         'Gecertificeerde verkeersregelaars en complete verkeersoplossingen voor infra, bouw, evenementen en calamiteiten. Landelijk inzetbaar en 24/7 bereikbaar.',
     },
     hero: {
-      eyebrow: 'VEILIG VERKEER. GOED GEREGELD.',
-      titleLine1: 'Uw partner in',
-      titleLine2: 'verkeer & infra',
+      eyebrow: 'ATLAS HOLLAND B.V. · VERKEER & SCHOONMAAK',
+      titleLine1: 'Uw partner voor',
+      titleLine2: 'verkeer en schoonmaak',
       subtitle:
-        'Gecertificeerde verkeersregelaars en complete verkeersoplossingen voor infra, bouw, evenementen en calamiteiten. Landelijk inzetbaar, 24/7 bereikbaar.',
+        'Voor bedrijven, bouwprojecten en organisaties. Van gecertificeerde verkeersregelaars en verkeersplannen tot professionele schoonmaak op locatie — één aanspreekpunt en duidelijke afspraken.',
       primaryCta: {
-        label: 'Verkeersregelaars aanvragen',
+        label: 'Vraag een offerte aan',
         href: '/offerte-aanvragen',
       },
       secondaryCta: {
-        label: 'Bekijk onze diensten',
-        href: '/diensten',
+        label: 'Neem contact op',
+        href: '/contact',
       },
       trustBadges: [
-        'Ervaren verkeersregelaars',
-        '24/7 operationeel',
+        'Eén aanspreekpunt',
+        'Duidelijke afspraken',
         'Landelijk inzetbaar',
-        'Gecertificeerd',
+        '24/7 bereikbaar',
       ],
-      // TODO: replace with real Atlas photo
       heroImage:
         '/assets/images/atlas_hero_verkeersregelaars_1794215800416.jpg',
       heroImageAlt:

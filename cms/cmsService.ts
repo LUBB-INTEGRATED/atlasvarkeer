@@ -936,11 +936,35 @@ export async function fetchCmsSnapshot(): Promise<CmsSnapshot> {
           : incomingGroups
         : defaultBase.servicesOverview.groups;
 
+      const incomingHero = p.home?.hero;
+      const isLegacyTrafficOnlyHero =
+        !!incomingHero &&
+        ((incomingHero.titleLine1 === 'Uw partner in' &&
+          incomingHero.titleLine2 === 'verkeer & infra') ||
+          (incomingHero.titleLine1 === 'Your partner in traffic' &&
+            incomingHero.titleLine2 === 'and on-site safety.'));
+
       const next: PagesContent = {
         ...p,
         home: {
           ...defaultBase.home,
           ...p.home,
+          hero: !incomingHero
+            ? defaultBase.home.hero
+            : isLegacyTrafficOnlyHero
+            ? {
+                ...incomingHero,
+                eyebrow: defaultBase.home.hero.eyebrow,
+                titleLine1: defaultBase.home.hero.titleLine1,
+                titleLine2: defaultBase.home.hero.titleLine2,
+                subtitle: defaultBase.home.hero.subtitle,
+                primaryCtaLabel: defaultBase.home.hero.primaryCtaLabel,
+                primaryCtaHref: defaultBase.home.hero.primaryCtaHref,
+                secondaryCtaLabel: defaultBase.home.hero.secondaryCtaLabel,
+                secondaryCtaHref: defaultBase.home.hero.secondaryCtaHref,
+                trustBadges: defaultBase.home.hero.trustBadges,
+              }
+            : incomingHero,
           cleaningSection:
             !incomingCleaning || isLegacyCleaningSection
               ? defaultBase.home.cleaningSection

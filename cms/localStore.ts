@@ -179,12 +179,37 @@ export async function loadLocalSnapshot(): Promise<CmsSnapshot> {
                 : incomingGroups
               : base.servicesOverview.groups;
 
+            const incomingHero = incoming?.home?.hero;
+            const isLegacyTrafficOnlyHero =
+              !!incomingHero &&
+              ((incomingHero.titleLine1 === 'Uw partner in' &&
+                incomingHero.titleLine2 === 'verkeer & infra') ||
+                (incomingHero.titleLine1 === 'Your partner in traffic' &&
+                  incomingHero.titleLine2 === 'and on-site safety.'));
+
             const merged: typeof DEFAULT_CMS_SNAPSHOT.pages = {
               ...base,
               ...(incoming || {}),
               home: {
                 ...base.home,
                 ...(incoming?.home || {}),
+                hero:
+                  !incomingHero
+                    ? base.home.hero
+                    : isLegacyTrafficOnlyHero
+                    ? {
+                        ...incomingHero,
+                        eyebrow: base.home.hero.eyebrow,
+                        titleLine1: base.home.hero.titleLine1,
+                        titleLine2: base.home.hero.titleLine2,
+                        subtitle: base.home.hero.subtitle,
+                        primaryCtaLabel: base.home.hero.primaryCtaLabel,
+                        primaryCtaHref: base.home.hero.primaryCtaHref,
+                        secondaryCtaLabel: base.home.hero.secondaryCtaLabel,
+                        secondaryCtaHref: base.home.hero.secondaryCtaHref,
+                        trustBadges: base.home.hero.trustBadges,
+                      }
+                    : incomingHero,
                 cleaningSection:
                   !incomingCleaning || isLegacyCleaningHero
                     ? base.home.cleaningSection

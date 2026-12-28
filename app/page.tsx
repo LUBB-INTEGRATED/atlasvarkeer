@@ -11,18 +11,13 @@ import {
   Mail,
   MapPin,
   Check,
-  ChevronDown,
 } from 'lucide-react';
 import { useCms, formatPhoneHref, formatMailHref } from '@/cms/CmsContext';
 import { getLocalizedPath, localizeHref } from '@/i18n/routes';
 import { AtlasPhoto } from '@/components/AtlasPhoto';
-import { SwooshArcBackdrop, SwooshUnderline } from '@/components/AtlasLogo';
-import {
-  HeroReveal,
-  Reveal,
-  ParallaxFrame,
-  ScrollDrift,
-} from '@/components/MotionPrimitives';
+import { SwooshArcBackdrop } from '@/components/AtlasLogo';
+import { HomeDualHero } from '@/components/HomeDualHero';
+import { Reveal, ParallaxFrame } from '@/components/MotionPrimitives';
 import {
   KeyFiguresStrip,
   ServiceCard,
@@ -63,139 +58,13 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. HERO SECTION */}
+      {/* 1. DUAL-DIVISION FLAGSHIP HERO SECTION */}
       {home.hero.visible && (
-        <section className="relative min-h-[84vh] flex items-center bg-atlas-black text-white overflow-hidden py-16 lg:py-24">
-          <div className="absolute inset-0 z-0">
-            <ParallaxFrame className="w-full h-full" intensity={26}>
-              <AtlasPhoto
-                src={home.hero.heroImage.url}
-                alt={home.hero.heroImage.alt}
-                priority
-                className="w-full h-full"
-                imgClassName="opacity-45 object-center"
-              />
-            </ParallaxFrame>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-atlas-black via-atlas-black/90 to-atlas-black/40"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-atlas-grid-dark opacity-45 pointer-events-none"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 atlas-ambient-glow pointer-events-none"
-            />
-          </div>
-
-          <SwooshArcBackdrop className="absolute -right-24 -bottom-24 w-[540px] h-[540px] opacity-35 z-0" />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-8 space-y-6">
-                <HeroReveal delay={0.04} y={14}>
-                  <div className="flex items-center gap-3">
-                    <span aria-hidden="true" className="w-8 h-0.5 bg-atlas-orange rounded-full" />
-                    <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-atlas-orange">
-                      {home.hero.eyebrow}
-                    </p>
-                  </div>
-                </HeroReveal>
-
-                <HeroReveal delay={0.12} y={24}>
-                  <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.06] text-balance">
-                    <span className="block text-white">{home.hero.titleLine1}</span>
-                    <span className="inline-block text-atlas-orange mt-1">
-                      {home.hero.titleLine2}
-                      <SwooshUnderline delay={0.42} />
-                    </span>
-                  </h1>
-                </HeroReveal>
-
-                <HeroReveal delay={0.22} y={18}>
-                  <p className="text-base sm:text-xl text-neutral-200 leading-relaxed max-w-2xl">
-                    {home.hero.subtitle}
-                  </p>
-                </HeroReveal>
-
-                <HeroReveal delay={0.3} y={18}>
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    <Link
-                      href={localizeHref(home.hero.primaryCtaHref, locale)}
-                      className="group btn-atlas-sheen inline-flex items-center gap-2.5 bg-atlas-orange hover:bg-atlas-orange-dark text-white font-bold text-base px-7 py-4 rounded-full shadow-lg whitespace-nowrap"
-                    >
-                      <span>{home.hero.primaryCtaLabel}</span>
-                      <ArrowUpRight
-                        className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={2.25}
-                      />
-                    </Link>
-
-                    <Link
-                      href={localizeHref(home.hero.secondaryCtaHref, locale)}
-                      className="inline-flex items-center gap-2 bg-white hover:bg-atlas-grey text-atlas-black border-2 border-white font-bold text-base px-7 py-4 rounded-full transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
-                    >
-                      <span>{home.hero.secondaryCtaLabel}</span>
-                    </Link>
-                  </div>
-                </HeroReveal>
-
-                {home.hero.trustBadges.length > 0 && (
-                  <HeroReveal delay={0.4} y={14}>
-                    <div className="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      {home.hero.trustBadges.map((badge, idx) => (
-                        <div
-                          key={`${badge}-${idx}`}
-                          className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-200"
-                        >
-                          <CheckCircle2
-                            className="w-4 h-4 text-atlas-orange shrink-0"
-                            strokeWidth={2}
-                          />
-                          <span>{badge}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </HeroReveal>
-                )}
-              </div>
-
-              <div className="hidden lg:block lg:col-span-4 relative">
-                <HeroReveal delay={0.26} y={28}>
-                  <ScrollDrift range={18}>
-                    <div className="relative group">
-                      <div
-                        aria-hidden="true"
-                        className="absolute -inset-3 rounded-[26px] bg-gradient-to-tr from-atlas-orange/25 via-transparent to-white/10 blur-md opacity-70 pointer-events-none"
-                      />
-                      <div className="relative rounded-[20px] overflow-hidden border border-white/20 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.85)] aspect-[4/5]">
-                        <AtlasPhoto
-                          src={home.hero.sideCardImage.url}
-                          alt={home.hero.sideCardImage.alt}
-                          priority
-                          className="w-full h-full"
-                          imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-                          overlayGradient
-                          badgeText={home.hero.sideCardBadge}
-                        />
-                      </div>
-                    </div>
-                  </ScrollDrift>
-                </HeroReveal>
-              </div>
-            </div>
-          </div>
-
-          {/* Subtle scroll cue */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:flex flex-col items-center gap-1 absolute bottom-5 left-1/2 -translate-x-1/2 z-10 text-white/45 pointer-events-none"
-          >
-            <ChevronDown className="w-5 h-5 animate-scroll-cue" strokeWidth={1.75} />
-          </div>
-        </section>
+        <HomeDualHero
+          hero={home.hero}
+          cleaningServices={cleaningServices}
+          locale={locale}
+        />
       )}
 
       {/* 2. KEY FIGURES STRIP */}
